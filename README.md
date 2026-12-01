@@ -62,7 +62,7 @@ The AI can't reliably grade its own work, so the answer key comes from a person.
 ![Gate blocked the PR](results/gate-blocked-pr.png)
 
 ## Platform
-AI Ouput Measured ✅ ➡️ Ensure it could run on secure, consistent and repeatable infra. 
+AI Output Measured ✅ ➡️ Ensure it could run on secure, consistent and repeatable infra. 
 
 Golden Thread runs on my existing [AKS platform](https://github.com/sss-3333/trackance-aks) as a second app, rather than its own cluster. The cluster is built with [Terraform](https://github.com/sss-3333/trackance-aks/blob/main/infra/modules/aks/main.tf) and deployed with GitOps through ArgoCD's [app of apps](https://github.com/sss-3333/trackance-aks/blob/main/gitops/root.yaml) pattern.
 
@@ -83,8 +83,8 @@ Everything shared is already on the platform, so Golden Thread gets it with no s
 
 From [gitops/api.yaml](gitops/api.yaml):
 
-- API runs with twp replicas and rolling updates, so new pods only receive traffic one their **readiness** checks pass.
-- **Liveness** checks restart stuck containers, and becuase ArgoCD manages the desired state from Git, rollback is a Git Revert
+- API runs with two replicas and rolling updates, so new pods only receive traffic once their **readiness** checks pass.
+- **Liveness** checks restart stuck containers, and because ArgoCD manages the desired state from Git, rollback is a Git Revert
 - Both replicas run on the platform's one node, so they keep the API up through a pod crash, but not a node failure
 
 ### Subdomain
@@ -97,12 +97,12 @@ The site lives at [golden-thread.labs.trackance.co.uk](https://golden-thread.lab
 
 - **Every change through a pull request:** main is what gets built and deployed, so it's protected. Nothing merges without passing the quality gate and the image scan, as this [blocked PR](https://github.com/sss-3333/golden-thread/pull/2) shows
 - **Scanned images:** every build is [scanned with Trivy](.github/workflows/build.yml) before it can be published
-- Once nerged, the image is published to Azure Container Registry, and Argo CD handles deployment to AKS
+- Once merged, the image is published to Azure Container Registry, and Argo CD handles deployment to AKS
 - **No API keys:** GitHub Actions authenticates to Azure using OIDC, and the pipeline running inside Kubernetes uses Azure Workload Identity, so neither needs stored Azure credentials. [workload identity](infra/pipeline.tf)
 - Cluster access is managed through Entra ID
 - **Private database:** users only reach Neo4j through the API's fixed, parameterised queries
 - For monitoring, the platform already collects resource usage, pod restarts and job status through Prometheus and Grafana. Alertmanager notifications aren't configured yet, so that's one operational improvement I'd make.
-- Once a change is deployed, a weekly Kubernetes CronJob processes filings and updates the knowledge graph."
+- Once a change is deployed, a weekly Kubernetes CronJob processes filings and updates the knowledge graph.
 - **HTTPS everywhere public:** the site uses a free Let's Encrypt certificate, issued and renewed automatically by the platform's cert-manager
 
 ![Certificate](results/cert.png)
