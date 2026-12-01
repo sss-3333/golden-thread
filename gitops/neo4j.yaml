@@ -34,7 +34,7 @@ spec:
               value: 256m
           resources:
             requests:
-              cpu: 250m
+              cpu: 50m
               memory: 1Gi
             limits:
               memory: 1536Mi
