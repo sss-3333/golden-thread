@@ -85,6 +85,7 @@ From [gitops/api.yaml](gitops/api.yaml):
 
 - API runs with twp replicas and rolling updates, so new pods only receive traffic one their **readiness** checks pass.
 - **Liveness** checks restart stuck containers, and becuase ArgoCD manages the desired state from Git, rollback is a Git Revert
+- Both replicas run on the platform's one node, so they keep the API up through a pod crash, but not a node failure
 
 ### Subdomain
 
@@ -120,6 +121,17 @@ To automate it:
 - keep the secrets in Azure Key Vault
 - add a job that automatically repopulates the graph after each deploy.
 
+## Cost
+
+| | Nodes | Cost a day |
+|---|---|---|
+| **Before** (30 November) | 2 x Standard_B2s_v2 | £5.11 |
+| **After** | 1 x Standard_B2s_v2 | [AFTER figure to be filled in] |
+
+- **Requests from real usage:** I set CPU and memory requests and limits from 4.7 days of Prometheus data, so the scheduler knows what each pod actually needs
+- **Then scaled 2 → 1:** with accurate requests everything fits on one node, which removes a VM and its disk. That's what lowers the bill, not the requests themselves
+- **Trade-off:** the single node is a single point of failure. If it fails, the whole platform is down until AKS replaces it, including Golden Thread, Trackance and the monitoring
+
 ## Design choices
 
 ### Infrastructure
@@ -127,11 +139,12 @@ To automate it:
 | Choice | Why | Trade-off |
 |---|---|---|
 | **Reusing an existing AKS platform** | Golden Thread brings only its own pieces: a namespace, its Kubernetes files, an identity and one ArgoCD entry. DNS and HTTPS come from the platform automatically, under its subdomain. In most organisations a shared platform runs many apps like this | I destroy the platform between sessions to save cost, so one apply brings every app back up, including Trackance. A shared cluster in production would also need per-team guardrails: resource quotas, network policies and a separate ArgoCD project |
+| **A single node** | The platform uses under 4% CPU and about 3GB of memory, so one Standard_B2s_v2 runs everything once requests match real usage. Dropping the second node removes a VM and its disk, the two biggest items on the bill | A single point of failure: if the node fails, every app, ArgoCD and the monitoring are down until AKS replaces it. In production I'd run at least 2 nodes across availability zones |
 | **Quality gate on every PR** | Any change that lowers precision or recall below the baseline can't merge. The baseline only moves through a reviewed PR | Each PR costs a few pence in AI calls. Scores vary slightly between runs, so the gate measures rather than guarantees |
 | **Monitoring from the platform** | Golden Thread gets Prometheus and Grafana from the platform with no setup: pod CPU, memory, restarts and job status are collected automatically | Alertmanager is off on the platform, so alerts show in Grafana but aren't sent anywhere yet |
 | **Shared platform layers, reused by every app** | The platform is built once, in layers: Terraform for the cluster, registry and identities, and ArgoCD for the shared add-ons (cert-manager for HTTPS, ExternalDNS for DNS, ingress, Prometheus and Grafana), each from a pinned Helm chart. Any app on the cluster gets HTTPS, DNS, monitoring and a registry by adding its own files, without changing the platform. Golden Thread needed one ingress file for a public HTTPS address | All apps share the same versions of these add-ons, so upgrading one (for example cert-manager) affects every app and has to be tested across all of them |
 | **Safe rolling updates** | A new API version only receives traffic once its readiness check passes, and the old pods stay up until then | No canary stage: a bad version that passes its health check still reaches all users |
-| **Self-healing** | Liveness checks restart a stuck API, 2 replicas keep it up during restarts, and ArgoCD undoes any manual change to the cluster | Changes must go through Git, even in an emergency |
+| **Self-healing** | Liveness checks restart a stuck API, 2 replicas keep it up during restarts, and ArgoCD undoes any manual change to the cluster | Changes must go through Git, even in an emergency. Both replicas share one node, so they cover pod crashes, not a node failure |
 | **Cluster access through Entra ID only** | Local Kubernetes accounts are disabled, so every engineer signs in with their Azure identity and permissions | Needs Azure access set up for each engineer |
 | **Every change through a pull request** | Main is what gets built and deployed, so it's protected: nothing merges without passing the quality gate and the image scan. Main is always releasable, and every change has a record of its checks | Slower for small changes like docs, and each PR costs a few pence in AI calls. As a solo project there's no second reviewer; in a team I'd also require an approval |
 | **Scan on every PR, publish only from main** | Vulnerabilities block the merge, and only reviewed code becomes an image | The base image is patched at build time, so builds can differ slightly day to day. Distroless would reduce this but doesn't ship Python 3.12 |
@@ -160,6 +173,7 @@ All Azure resources are defined in Terraform in [infra/](infra/), as a few plain
 - Filings only name major customers and suppliers, and some hide them as "Customer A"
 - Customers are disclosed more reliably than suppliers
 - 5 golden filings give a rough score, not a guarantee
+- The platform runs on a single node, so a node failure takes the site offline until AKS replaces it
 
 ## Run it locally
 
