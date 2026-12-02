@@ -1,0 +1,128 @@
+# Golden dataset (metals): rules and process
+
+## What this is
+
+The metals golden dataset is a small set of mining and precious metals filings where a person, not the AI, has recorded the correct supplier and customer relationships. The quality gate compares the AI reader's output against these answers on every prompt or model change, and blocks any change that makes it less accurate or less consistent.
+
+This file defines exactly what counts as a correct answer for metals filings, and how the answers were produced. The semiconductor rules are in [golden/semis/RULES.md](../semis/RULES.md); the process is the same, but what counts as a customer or supplier is different.
+
+## Why it exists
+
+An automated check needs something trustworthy to compare against. An AI can't reliably grade its own work: using one AI to check another just moves the problem, because the checker can be wrong in the same ways. So the definition of "correct" comes from a human.
+
+I'm not a mining specialist, so these answers don't rely on my judgement. They rely on the written rules below, applied the same way to every filing. Where a case was unclear, I updated the rules rather than guessing.
+
+## How the answers were produced
+
+For each filing in the golden dataset:
+
+1. **Fetch:** `SUBJECT=metals app/fetch.py` saved the relevant paragraphs from the company's latest annual report to `data/metals/filings/<id>.txt`. US miners file a 10-K, other foreign miners a 20-F, and Canadian miners a 40-F, whose annual information form and MD&A are in exhibits 99.1 and 99.2. This step uses a keyword search, not AI.
+2. **Label before the AI runs:** I read and reviewed (`SUBJECT=metals app/review.py`) that file and recorded every relationship that meets the rules below, with the sentence supporting it. I did this before running the AI reader, so its output couldn't influence my answers.
+3. **Check for filter misses:** I searched the full filing for "refin", "smelt", "stream", "PMPA", "offtake", "concentrate", "sold to" and the names of companies I'd found, to see whether the keyword filter had dropped anything. Misses are noted as filter problems, not AI problems, and fixed by updating the keywords.
+4. **Record unclear cases:** anything that didn't clearly fit a rule was decided by refining the rules, and noted in the change log at the bottom of this file.
+
+## The rules
+
+**Relationships are recorded from the filing company's point of view:** "who are this company's customers and suppliers?"
+
+**A relationship follows the metal.** A mining supply chain is the path metal takes from the mine to the market, so a relationship counts only if metal, doré or concentrate passes between the two companies.
+
+### Counts as a customer
+
+A named company that the filing company's metal, doré or concentrate goes to. For example:
+- A refiner, smelter or toll processor that refines or processes it, even if the filing company pays it a fee and keeps ownership of the metal
+- A company that buys it
+- A company that receives it under a stream or offtake agreement
+
+### Counts as a supplier
+
+A named company that delivers metal, doré or concentrate to the filing company. For example:
+- A mine delivering under a stream the filing company holds
+- A company selling it concentrate to process
+
+### Doesn't count
+
+- **Competitors,** even if named alongside customers
+- **Partners** where the filing describes no metal changing hands, such as exploration alliances
+- **Companies mentioned only in passing,** for example as industry examples or previous owners of a mine
+- **Unnamed counterparties,** such as "a major refiner" or "certain customers"
+- **Possible future relationships,** such as "may deliver" or "in discussions with"
+- **The company's own subsidiaries,** meaning companies it controls (more than 50%)
+- **Joint-venture partners in the same mine,** unless one sells metal to the other
+- **Government bodies and regulators,** including those collecting mining royalties or taxes
+- **Royalty holders,** since they receive a share of revenue, not metal
+- **Suppliers of equipment, energy, reagents, contract mining or other services,** since no metal passes to or from them
+
+### Edge cases
+
+- **Partly owned companies:** a company the filing company partly owns but doesn't control (less than 50%) counts as a normal counterparty, not a subsidiary. For example, Sibanye-Stillwater owns about 44% of Rand Refinery, so Rand Refinery is recorded as its customer.
+- **Refiners:** always recorded as customers, whether the filing describes them as refining for a fee, buying the gold, or both. A refiner is never recorded as a supplier just because it provides a refining service.
+- **Streams:** the same agreement appears in both companies' filings. In the miner's filing, the streaming company is a customer; in the streaming company's filing, the miner is a supplier.
+- **Operating subsidiaries:** when a filing names the subsidiary that runs a mine (such as "Newmont Peñasquito"), record the parent company's name, so one company isn't split into several.
+- **Past relationships:** count only if the filing describes them as current during the year covered.
+- **The same company named more than once:** record it once per relationship type, using the clearest supporting sentence.
+- **A company that is both a customer and a supplier:** record both relationships separately.
+
+## Examples
+
+Each sentence below is copied exactly from `data/metals/filings/`.
+
+**Rand Refinery refining Sibanye-Stillwater's gold: customer** (`1786909.txt`)
+
+> Sibanye-Stillwater has appointed Rand Refinery Proprietary Limited (Rand Refinery) to refine all of Sibanye-Stillwater’s South African- produced gold.
+
+Sibanye-Stillwater's gold goes to Rand Refinery to be refined, so Rand Refinery is a customer. Sibanye-Stillwater owns about 44% of it, which is less than control, so it is not a subsidiary. In the filing this sentence is split across two lines; the quote joins them with a space, which is how `app/verify.py` compares quotes.
+
+**Wheaton buying Newmont's Peñasquito silver: customer** (`1164727.txt`)
+
+> The Company is obligated to sell 25 % of silver production from the Peñasquito mine to Wheaton Precious Metals Corporation at the lesser of market price or a fixed contract price, subject to an annual inflation adjustment of up to 1.65 %.
+
+Newmont's silver goes to Wheaton under a stream, so Wheaton is Newmont's customer.
+
+**Sibanye-Stillwater, seen from Wheaton's filing: supplier** (`1323404.txt`)
+
+> On July 16, 2018, Wheaton International entered into a PMPA (the “Stillwater PMPA”) to acquire from Sibanye Gold Limited (“Sibanye-Stillwater”) from the Stillwater and East Boulder mines located in Montana, United States (collectively referred to as the “Stillwater mines”) an amount of gold equal to 100% of the gold production and an amount of palladium equal to: (i) 4.5% of Stillwater mines palladium production until 375 Koz delivered to Wheaton; (ii) thereafter, 2.25% of Stillwater mines palladium production until 550 Koz delivered to Wheaton; and, (iii) 1% of Stillwater mines palladium production thereafter for the life of mine.
+
+Sibanye-Stillwater's Stillwater mines deliver gold and palladium to Wheaton under a stream, so Sibanye-Stillwater is Wheaton's supplier. The filing calls the counterparty "Sibanye Gold Limited" and then names it "Sibanye-Stillwater"; record it as Sibanye-Stillwater. This is the same stream from the other side: in Sibanye-Stillwater's own filing, Wheaton is a customer.
+
+## Answer format
+
+Answers are stored in `golden/metals/<id>.json`, one file per filing, using the same format the AI reader returns:
+
+    [
+      {
+        "company": "Newmont",
+        "counterparty": "Wheaton Precious Metals",
+        "relationship": "customer",
+        "quote": "The exact sentence from the filing that supports this relationship."
+      }
+    ]
+
+- `company`: the filing company
+- `counterparty`: the other company, using its shortest common name without "Inc", "Corporation" or "Limited"
+- `relationship`: `customer` or `supplier`, describing what the counterparty is to the filing company
+- `quote`: the supporting sentence, copied exactly from `data/metals/filings/<id>.txt`
+
+## How it's used
+
+- **Accuracy:** the AI's relationships are compared with these answers, to count how many it got right, how many it invented, and how many it missed.
+- **Consistency:** the AI reader runs on each golden filing 3 times, to measure how often it returns the same relationships.
+- **The quality gate:** if either score drops after a prompt or model change, CI blocks the change and the live version keeps running.
+
+The human effort is small and only happens once: these answers are saved and reused to test every future change automatically.
+
+## In production
+
+For this project I built the golden dataset myself. In production, it should be built by domain experts, such as mining analysts or people who work in metals trading, using written rules like these. At least two people should label the same filings separately, so their agreement can be measured and the rules tightened where they disagree.
+
+## Maintaining it
+
+- **When the AI fails on a new kind of filing,** that filing is labelled using these rules and added to the dataset, so the test keeps up with real use.
+- **When a rule changes,** existing answers are re-checked against it, and the change is recorded below.
+
+## Change log
+
+- Initial rules written before labelling the first filing.
+- Refiners, smelters and toll processors are recorded as customers, not suppliers, because the metal goes to them.
+- Royalty holders and suppliers of equipment, energy, reagents, contract mining or services are excluded, because no metal passes to or from them.
+- Companies owned less than 50% count as normal counterparties, not subsidiaries.

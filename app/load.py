@@ -4,7 +4,7 @@ from pathlib import Path
 
 from neo4j import GraphDatabase
 
-from score import key
+from score import SUBJECT, key
 
 QUERY = """
 MERGE (s:Company {id: $supplier_id}) ON CREATE SET s.name = $supplier
@@ -19,7 +19,7 @@ def company_id(name):
 
 
 def source_url(cik):
-    first_line = Path(f"data/filings/{cik}.txt").read_text().splitlines()[0]
+    first_line = Path(f"data/{SUBJECT}/filings/{cik}.txt").read_text().splitlines()[0]
     return first_line.removeprefix("SOURCE: ")
 
 
@@ -29,7 +29,7 @@ if __name__ == "__main__":
     )
     count = 0
     with driver.session() as session:
-        for path in sorted(Path("data/verified").glob("*.json")):
+        for path in sorted(Path(f"data/{SUBJECT}/verified").glob("*.json")):
             source = source_url(path.stem)
             for r in json.loads(path.read_text()):
                 if r["relationship"] == "supplier":

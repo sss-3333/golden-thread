@@ -10,7 +10,7 @@ AI can be confidently wrong, and a missed detail in financial documents can put 
 
 ## How it works
 
-Any prompt, model or code change goes through the pull request checks first. The AI reader [extracts](app/extract.py) relationships using [this prompt](app/prompt.txt), and [verify.py](app/verify.py) rejects any quote not found in the filing. [score.py](app/score.py) scores the rest against the golden dataset, and [gate.py](app/gate.py) blocks the change if precision or recall drops below the [baseline](results/baseline.json). Once merged, the same pipeline runs [weekly on AKS](gitops/pipeline.yaml) and [loads](app/load.py) the verified relationships into Neo4j.
+Any prompt, model or code change goes through the pull request checks first. The AI reader [extracts](app/extract.py) relationships using [this prompt](app/prompts/semis.txt), and [verify.py](app/verify.py) rejects any quote not found in the filing. [score.py](app/score.py) scores the rest against the golden dataset, and [gate.py](app/gate.py) blocks the change if precision or recall drops below the [baseline](results/semis/baseline.json). Once merged, the same pipeline runs [weekly on AKS](gitops/pipeline.yaml) and [loads](app/load.py) the verified relationships into Neo4j.
 
 ```mermaid
 flowchart LR
@@ -47,7 +47,7 @@ The site's source of truth: a map of which companies supply which, built by AI f
 
 ## Golden dataset
 
-The AI can't reliably grade its own work, so the answer key comes from a person. I labelled 5 filings by hand, before looking at the AI's output, following written [rules](golden/RULES.md) and using a small [review tool](app/review.py). Here's an [example](golden/1045810.json). In production this would be done by domain experts, on more filings.
+The AI can't reliably grade its own work, so the answer key comes from a person. I labelled 5 filings by hand, before looking at the AI's output, following written [rules](golden/semis/RULES.md) and using a small [review tool](app/review.py). Here's an [example](golden/semis/1045810.json). In production this would be done by domain experts, on more filings.
 
 ## Findings
 
@@ -217,7 +217,7 @@ The site is then live at https://golden-thread.labs.trackance.co.uk.
 
 ### 4. Restore the Web investigator links (Parallel's Web API)
 
-The [Web investigator](#web-investigator) links live in Neo4j on AKS, so they're lost when the platform is destroyed. This replays the saved research in `data/agent/` and re-checks every quote with Parallel's Extract API, without new web searches.
+The [Web investigator](#web-investigator) links live in Neo4j on AKS, so they're lost when the platform is destroyed. This replays the saved research in `data/semis/agent/` and re-checks every quote with Parallel's Extract API, without new web searches.
 
 In one terminal, connect to Neo4j on AKS:
 ```bash

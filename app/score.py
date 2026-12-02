@@ -1,6 +1,9 @@
 import json
+import os
 import re
 from pathlib import Path
+
+SUBJECT = os.environ.get("SUBJECT", "semis")
 
 SUFFIXES = re.compile(r"\b(inc|incorporated|corp|corporation|co|ltd|limited|plc|llc|ag|gmbh|se|sa|nv|bv|kk|group|holdings?)\b\.?", re.I)
 ALIASES = {
@@ -18,8 +21,8 @@ def key(relationship):
     return ALIASES.get(name, name), relationship["relationship"].lower()
     
 def score(cik):
-    golden = {key(r) for r in json.loads(Path(f"golden/{cik}.json").read_text())}
-    extracted = json.loads(Path(f"data/verified/{cik}.json").read_text())
+    golden = {key(r) for r in json.loads(Path(f"golden/{SUBJECT}/{cik}.json").read_text())}
+    extracted = json.loads(Path(f"data/{SUBJECT}/verified/{cik}.json").read_text())
     found = {key(r) for r in extracted}
     return {
         "matched": sorted(golden & found),
@@ -31,7 +34,7 @@ def score(cik):
 
 if __name__ == "__main__":
     totals = {"matched": 0, "missed": 0, "invented": 0, "duplicates": 0}
-    for path in sorted(Path("golden").glob("*.json")):
+    for path in sorted(Path(f"golden/{SUBJECT}").glob("*.json")):
         cik = path.stem
         result = score(cik)
         print(f"\n{cik}: {len(result['matched'])} matched, {len(result['missed'])} missed, "
@@ -47,5 +50,5 @@ if __name__ == "__main__":
     precision = totals["matched"] / max(totals["matched"] + totals["invented"], 1)
     recall = totals["matched"] / max(totals["matched"] + totals["missed"], 1)
     summary = {**totals, "precision": round(precision, 3), "recall": round(recall, 3)}
-    Path("data/score.json").write_text(json.dumps(summary, indent=2))
+    Path(f"data/{SUBJECT}/score.json").write_text(json.dumps(summary, indent=2))
     print(f"\nTOTAL: precision {precision:.0%}, recall {recall:.0%}, {totals['duplicates']} duplicates")

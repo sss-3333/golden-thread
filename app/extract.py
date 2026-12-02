@@ -8,13 +8,26 @@ from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 from openai import AzureOpenAI
 
 CONFIG = json.loads(Path("app/config.json").read_text())
+SUBJECT = os.environ.get("SUBJECT", "semis")
 
-FOCUS = re.compile(
-    r"accounted for|% of (our )?(net |total )?(revenue|sales)|sole source|single source"
-    r"|limited number of suppliers|foundr|contract manufactur|assembly and test"
-    r"|(largest|significant|major|key) customers?|customers include|suppliers include",
-    re.I,
-)
+FOCUS = {
+    "semis": re.compile(
+        r"accounted for|% of (our )?(net |total )?(revenue|sales)|sole source|single source"
+        r"|limited number of suppliers|foundr|contract manufactur|assembly and test"
+        r"|(largest|significant|major|key) customers?|customers include|suppliers include",
+        re.I,
+    ),
+    "metals": re.compile(
+        r"accounted for|% of (our )?(net |total )?(revenue|sales)|sole source|single source"
+        r"|%[^.;]{0,60}\bof (the Company[’']s |our |its )?(net |total )?(revenues?|sales)"
+        r"|off-?take|refiner|refinery|smelter(?!s? returns?)|toll (treat|process|refin)|\bstream(s|ing)? (agreement|interest|arrangement|partner)"
+        r"|entered into (a|an|the)\b[^.;]{0,40}?\bPMPA\b|under (the|this|that|its|each)\b[^.;]{0,60}?\bPMPA\b"
+        r"|(?-i:[A-Z][\w’'-]*)[”\"]? PMPA\b|precious metals? purchase agreements?"
+        r"|concentrates? (is |are |was |were )?sold|sold (its |our )?(gold|silver|doré|dore|concentrate|metal)s? to"
+        r"|(largest|significant|major|key) customers?|customers include|suppliers include|contract min",
+        re.I,
+    ),
+}[SUBJECT]
 
 
 def focus(text):
@@ -23,8 +36,8 @@ def focus(text):
 
 
 def extract(cik, company):
-    text = focus(Path(f"data/filings/{cik}.txt").read_text())
-    prompt = Path("app/prompt.txt").read_text()
+    text = focus(Path(f"data/{SUBJECT}/filings/{cik}.txt").read_text())
+    prompt = Path(f"app/prompts/{SUBJECT}.txt").read_text()
     prompt = prompt.replace("{company}", company).replace("{text}", text)
 
     token_provider = get_bearer_token_provider(
@@ -53,7 +66,7 @@ def extract(cik, company):
 
 def save(cik, company):
     relationships = extract(cik, company)
-    out = Path(f"data/extracted/{cik}.json")
+    out = Path(f"data/{SUBJECT}/extracted/{cik}.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(relationships, indent=2))
     print(f"{cik} ({company}): {len(relationships)} relationships")
@@ -63,5 +76,5 @@ if __name__ == "__main__":
     if len(sys.argv) == 3:
         save(sys.argv[1], sys.argv[2])
     else:
-        for path in sorted(Path("golden").glob("*.json")):
-            save(path.stem, json.loads(path.read_text())[0]["company"])
+        for cik, company in json.loads(Path(f"data/{SUBJECT}/companies.json").read_text()).items():
+            save(cik, company)

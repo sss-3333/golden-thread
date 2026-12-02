@@ -1,9 +1,11 @@
 import json
+import os
 import sys
 from pathlib import Path
 
-baseline = json.loads(Path("results/baseline.json").read_text())
-current = json.loads(Path("data/score.json").read_text())
+SUBJECT = os.environ.get("SUBJECT", "semis")
+baseline = json.loads(Path(f"results/{SUBJECT}/baseline.json").read_text())
+current = json.loads(Path(f"data/{SUBJECT}/score.json").read_text())
 
 failed = False
 for metric in ("precision", "recall"):
