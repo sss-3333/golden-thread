@@ -13,6 +13,9 @@ ALIASES = {
     "micron technology": "micron",
     "wheaton international": "wheaton precious metals",
     "sabina": "b2gold",
+    "mks": "mks pamp",
+    "hudbay": "hudbay minerals",
+    "first majestic": "first majestic silver",
 }
 
 

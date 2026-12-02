@@ -88,5 +88,11 @@
     "counterparty": "Equinox Gold",
     "relationship": "supplier",
     "quote": "On March 10, 2020, Leagold and Equinox Gold Corp. (“Equinox”) announced that they had completed their previously announced arrangement pursuant to which Equinox acquired all of the issued and outstanding shares of Leagold and assumed Leagold’s obligations under the Los Filos PMPA."
+  },
+  {
+    "company": "Wheaton Precious Metals",
+    "counterparty": "Hemlo Mining",
+    "relationship": "supplier",
+    "quote": "Effective October 31, 2025, the Company entered into a PMPA (the “Hemlo PMPA”) with Hemlo Mining in respect of gold production from the Hemlo mine located in Ontario, Canada (the “Hemlo mine”)."
   }
 ]

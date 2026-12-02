@@ -59,6 +59,7 @@ A named company that delivers metal, doré or concentrate to the filing company.
 - **Refiners:** always recorded as customers, whether the filing describes them as refining for a fee, buying the gold, or both. A refiner is never recorded as a supplier just because it provides a refining service.
 - **Subsidiaries of the counterparty:** when a filing names a wholly-owned subsidiary of the other company, record the parent's trading name in the answer key, for example Wheaton Precious Metals, not Wheaton International. `app/score.py` has an alias so either name scores the same.
 - **The relationship type decides:** the same company can be excluded in one filing and a counterparty in another. Franco-Nevada is excluded from Newmont's answers because it holds a royalty there and receives a share of revenue, not metal. In Sibanye-Stillwater's filing it holds a stream and receives gold and platinum, so it is a customer.
+- **Joint ventures selling or refining their own output:** when a joint venture sells or refines its own metal or concentrate, the JV's buyer or refiner is not a counterparty of the partner company. For example, Mimosa (a 50:50 joint venture) sends its concentrate to Impala Platinum to be smelted and refined and has begun toll processing at Zimplats, so neither is recorded as Sibanye-Stillwater's customer.
 - **Streams:** the same agreement appears in both companies' filings. In the miner's filing, the streaming company is a customer; in the streaming company's filing, the miner is a supplier.
 - **Operating subsidiaries:** when a filing names the subsidiary that runs a mine (such as "Newmont Peñasquito"), record the parent company's name, so one company isn't split into several.
 - **Past relationships:** count only if the filing describes them as current during the year covered.
@@ -142,3 +143,5 @@ For this project I built the golden dataset myself. In production, it should be 
 - Streams with no metal delivered in the covered year are excluded. Known gap: the delivery table is not in the saved file, so the AI cannot see it. Decided while labelling Wheaton.
 - Sabina is recorded as B2Gold (its parent), with a `score.py` alias; metals prompt now includes the parent-trading-name rule for wholly-owned subsidiaries.
 - Rewrote "How the answers were produced" to say Claude drafted the answers from these rules and I confirmed or corrected each one.
+- Hemlo Mining added to Wheaton's answers as a supplier: the MD&A credits the Hemlo PMPA for 2025 production, so metal passed in 2025.
+- A joint venture's own buyer or refiner is not a counterparty of the partner company (Impala Platinum and Zimplats at Mimosa, in Sibanye-Stillwater's filing). `score.py` gained aliases for MKS, Hudbay and First Majestic.
