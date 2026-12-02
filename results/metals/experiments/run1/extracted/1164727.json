@@ -1,0 +1,38 @@
+[
+  {
+    "company": "Newmont",
+    "counterparty": "Wheaton Precious Metals Corporation",
+    "relationship": "customer",
+    "quote": "The Company is obligated to sell 25 % of silver production from the Pe\u00f1asquito mine to Wheaton Precious Metals Corporation at the lesser of market price or a fixed contract price, subject to an annual inflation adjustment of up to 1.65 %."
+  },
+  {
+    "company": "Newmont",
+    "counterparty": "Lundin Gold",
+    "relationship": "supplier",
+    "quote": "The Company had the right to purchase 50 % of gold produced from Lundin Gold at a price determined based on delivery dates and a defined quotational period and resold the ounces purchased to third parties under an offtake agreement acquired through the Newcrest transaction (the \"Offtake agreement\")."
+  },
+  {
+    "company": "Newmont",
+    "counterparty": "Standard Chartered",
+    "relationship": "customer",
+    "quote": "Customers with revenue in excess of 10% of total Sales consisted of the following: Year Ended December 31,; 2025 2024 2023; Standard Chartered $6,009 27% $4,833 26% $1,659 14%; JPMorgan Chase $2,499 11% $2,317 12% $2,583 22%; Royal Bank of Canada * * $1,897 10% $1,765 15%; Toronto Dominion Bank * * * * $1,630 14%"
+  },
+  {
+    "company": "Newmont",
+    "counterparty": "JPMorgan Chase",
+    "relationship": "customer",
+    "quote": "Customers with revenue in excess of 10% of total Sales consisted of the following: Year Ended December 31,; 2025 2024 2023; Standard Chartered $6,009 27% $4,833 26% $1,659 14%; JPMorgan Chase $2,499 11% $2,317 12% $2,583 22%; Royal Bank of Canada * * $1,897 10% $1,765 15%; Toronto Dominion Bank * * * * $1,630 14%"
+  },
+  {
+    "company": "Newmont",
+    "counterparty": "Royal Bank of Canada",
+    "relationship": "customer",
+    "quote": "Customers with revenue in excess of 10% of total Sales consisted of the following: Year Ended December 31,; 2025 2024 2023; Standard Chartered $6,009 27% $4,833 26% $1,659 14%; JPMorgan Chase $2,499 11% $2,317 12% $2,583 22%; Royal Bank of Canada * * $1,897 10% $1,765 15%; Toronto Dominion Bank * * * * $1,630 14%"
+  },
+  {
+    "company": "Newmont",
+    "counterparty": "Toronto Dominion Bank",
+    "relationship": "customer",
+    "quote": "Customers with revenue in excess of 10% of total Sales consisted of the following: Year Ended December 31,; 2025 2024 2023; Standard Chartered $6,009 27% $4,833 26% $1,659 14%; JPMorgan Chase $2,499 11% $2,317 12% $2,583 22%; Royal Bank of Canada * * $1,897 10% $1,765 15%; Toronto Dominion Bank * * * * $1,630 14%"
+  }
+]

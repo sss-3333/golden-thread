@@ -1,0 +1,68 @@
+[
+  {
+    "company": "Sibanye-Stillwater",
+    "counterparty": "Rand Refinery Proprietary Limited",
+    "relationship": "customer",
+    "quote": "Sibanye-Stillwater mines, extracts and processes gold-bearing ore at its SA gold operations to produce a beneficiated product, dor\u00e9, which is then refined at Rand Refinery Proprietary Limited (Rand Refinery) to gold bars with a purity of at least 99.9% in accordance with the London Bullion Market Association\u2019s standards of Good Delivery."
+  },
+  {
+    "company": "Sibanye-Stillwater",
+    "counterparty": "Rand Refinery Proprietary Limited",
+    "relationship": "supplier",
+    "quote": "Sibanye-Stillwater mines, extracts and processes gold-bearing ore at its SA gold operations to produce a beneficiated product, dor\u00e9, which is then refined at Rand Refinery Proprietary Limited (Rand Refinery) to gold bars with a purity of at least 99.9% in accordance with the London Bullion Market Association\u2019s standards of Good Delivery."
+  },
+  {
+    "company": "Sibanye-Stillwater",
+    "counterparty": "Valterra Platinum Limited",
+    "relationship": "customer",
+    "quote": "Under the Toll arrangement Sibanye-Stillwater uses Valterra Platinum Limited to smelt and refine concentrate from its Rustenburg operation and it retains ownership of the refined 4E metal produced."
+  },
+  {
+    "company": "Sibanye-Stillwater",
+    "counterparty": "Valterra Platinum Limited",
+    "relationship": "supplier",
+    "quote": "The Rustenburg (74% attributable) operation produces concentrate which is processed in terms of a toll-treatment agreement with Rustenburg Platinum Mines Pty Ltd, a subsidiary of Valterra Platinum Ltd."
+  },
+  {
+    "company": "Sibanye-Stillwater",
+    "counterparty": "Wheaton Precious Metals",
+    "relationship": "customer",
+    "quote": "In July 2018, the Group entered into a gold and palladium supply arrangement with Wheaton International in exchange for an upfront advance payment of R 6,555 million ( US$ 500 million ) (Wheaton Stream). 100 % of refined mined gold and currently 4.5 % of refined mined palladium from the Stillwater operations will be delivered to Wheaton International over the life-of-mine of the US PGM operations."
+  },
+  {
+    "company": "Sibanye-Stillwater",
+    "counterparty": "Franco-Nevada",
+    "relationship": "customer",
+    "quote": "On 19 December 2024 Sibanye-Stillwater entered into a US$ 500 million streaming agreement with Franco-Nevada in exchange for the sale of gold and platinum streams with reference to the Marikana, Kroondal, and Rustenburg operations."
+  },
+  {
+    "company": "Sibanye-Stillwater",
+    "counterparty": "Generation Mining Limited",
+    "relationship": "supplier",
+    "quote": "The Group has a 12.14% (2024: 13.85%) equity holding in Generation Mining Limited, the owners and operator of the Marathon PGM project in Canada."
+  },
+  {
+    "company": "Sibanye-Stillwater",
+    "counterparty": "Impala Platinum",
+    "relationship": "customer",
+    "quote": "Mimosa ore is treated on site at its own dedicated PGM concentrator plant, whereafter concentrates are primarily transported by road to South Africa, where they are smelted and refined at Impala Platinum's (Implats) facilities."
+  },
+  {
+    "company": "Sibanye-Stillwater",
+    "counterparty": "Zimplats",
+    "relationship": "customer",
+    "quote": "Mimosa has also begun toll processing some of its concentrates at the Zimplats smelter in Zimbabwe."
+  },
+  {
+    "company": "Sibanye-Stillwater",
+    "counterparty": "Third-party refiners with LBMA, LPPM or RMI accreditation",
+    "relationship": "customer",
+    "quote": "During 2025, Sibanye-Stillwater\u2019s Pennsylvania site and North Carolina site worked with a number of third-party refiners for gold refining, all of whom maintain Good Delivery status with the LBMA or are accredited by the London Platinum and Palladium Market (LPPM) or are recognised members of the Responsible Minerals Initiative (RMI)."
+  },
+  {
+    "company": "Sibanye-Stillwater",
+    "counterparty": "Traders or smelters in Australia, South Korea and China",
+    "relationship": "customer",
+    "quote": "Zinc concentrate was sold either through traders or directly to smelters in Australia, Korea and China for treatment into a refined 99.995% zinc metal, ready for sale to end users."
+  }
+]

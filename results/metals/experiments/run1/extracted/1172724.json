@@ -1,0 +1,38 @@
+[
+  {
+    "company": "Gold Fields",
+    "counterparty": "Rand Refinery Proprietary Limited",
+    "relationship": "customer",
+    "quote": "The South Deep Joint Venture entered into a refining agreement with Rand Refinery Proprietary Limited (Rand Refinery) in 2013. Rand Refinery is a non-listed private company in which Gold Fields holds a 2.8% interest, with the remaining interests held by other South African gold producers.\n\nThis refining agreement superseded and replaced any and all previous refining agreements between the South Deep Joint Venture and Rand Refinery. Pursuant to this refining agreement, Rand Refinery undertook, among other things, to: (i) refine all unrefined gold produced by South Deep; (ii) on each delivery date of unrefined gold to Rand Refinery, notify Gold Fields\u2019 treasury department in writing of the estimated gold and/or silver content of the unrefined gold so delivered, expressed in troy ounces; and (iii) retain the refined gold and the refined silver for South Deep pending written instructions from Gold Fields\u2019 treasury department that the refined gold and/or refined silver have been sold and may be delivered to the buyer in accordance with the buyer\u2019s instructions. Risk transfers at the Rand Refinery helipad once the material is signed for by Rand Refinery Security. Accordingly, the mine insurance policy covers the gold dor\u00e9 while it is in transit to the Rand Refinery helipad. Rand Refinery invoices South Deep with the refining charges, who then arranges for direct settlement to Rand Refinery. The refining agreement will continue indefinitely until either party terminates it upon at least 12 months\u2019 written notice.\n\nSilver is accumulated and sold on a quarterly basis by Gold Fields treasury to either Rand Refinery or to an authorised counterpart at a price benchmarked against the LBMA silver price."
+  },
+  {
+    "company": "Gold Fields",
+    "counterparty": "MKS",
+    "relationship": "customer",
+    "quote": "Gold produced at the Damang and Tarkwa mines is refined by MKS pursuant to refining agreements entered into by Abosso (in respect of the Damang mine) and Gold Fields Ghana (in respect of the Tarkwa mine) with MKS. Under these agreements, MKS collects the gold from either the Damang or Tarkwa mine and transports it either to its Switzerland refinery or to its Indian refinery where the gold is then refined.\n\nThe MKS refinery in India will be the default designated refinery unless either party provides the other party with notice to the effect that a shipment of gold must be transported to MKS\u2019s refinery in Switzerland, provided that MKS shall only be entitled to provide Gold Fields with such notice if: (i) the arrival date of the gold at the refinery will fall on a day other than a business day in India or during a period of weak physical demand for gold in India; or (ii) the Indian import regulations for the gold have materially and adversely changed. The risk of loss and/ or damage passes to MKS on delivery. Delivery is defined under the agreement as the delivery of the material by Gold Fields to the Delivery Place (which is defined as the gold room of Gold Fields Ghana Ltd and Abosso Goldfields Ltd).\n\nThe MKS refining agreements were executed on 3 June 2021 and automatically renew for 12-month periods, unless either party terminates the agreements with one month\u2019s notice."
+  },
+  {
+    "company": "Gold Fields",
+    "counterparty": "MKS PAMP",
+    "relationship": "customer",
+    "quote": "The dor\u00e9 produced in Salares Norte is refined by MKS PAMP, under the refining and off-take agreement. The agreement is valid until 31 December 2026, with a possibility of renewal.\n\nAccording to the agreement, the dor\u00e9 produced in Salares Norte will be delivered to MKS\u2019 designated agent, under the FCA Incoterm (i.e. free carrier). The dor\u00e9 is transported to MKS\u2019 refineries in India or Switzerland."
+  },
+  {
+    "company": "Gold Fields",
+    "counterparty": "The Perth Mint",
+    "relationship": "customer",
+    "quote": "In Australia, all gold produced by Gruyere, Granny Smith, St. Ives and Agnew, each owned by an Australian operating company, is refined by the Perth Mint in Western Australia. The Perth Mint applies competitive charges for the collection, transport and refining services. The Perth Mint takes responsibility for the unrefined gold at collection from each of the operations where they engage a sub-contractor, Brinks Australia."
+  },
+  {
+    "company": "Gold Fields",
+    "counterparty": "Gold Coast Refinery Company Limited",
+    "relationship": "customer",
+    "quote": "On 20 January 2026, GoldBod entered into a gold refining agreement with Gold Coast Refinery Company Limited to refine one tonne of gold each week. Under the agreement, Gold Coast Refinery Company Limited will process gold dor\u00e9 supplied by GoldBod into refined bullion before export. It is expected that this agreement will support efforts to align local refining operations with internationally recognised standards, including those of the LBMA."
+  },
+  {
+    "company": "Gold Fields",
+    "counterparty": "La Cima",
+    "relationship": "supplier",
+    "quote": "Gold Fields La Cima S.A. (La Cima) has two main long-term contracts for the sale of approximately 70% of concentrate from the Cerro Corona mine, one with a Japanese refinery and one with a European refinery. All production in excess of the amounts sold under long-term contracts is sold locally to global trading entities.\n\nRisk is transferred to the client when the concentrate is loaded at the port of Salaverry, Peru for international sales (cost, insurance and freight (CIF) intercom) or at a Salaverry warehouse for local sales (based on ex works (EXW) or carriage paid to (CPT) incoterms). Pricing for copper under each of the contracts is based on the daily LME settlement price for copper. Pricing for gold under each of the contracts is based on the daily average of the LBMA morning and afternoon fixing price. As in previous years, La Cima\u2019s strategy is based on building strong business relationships with smelters and traders, which allows for a regular destination for its concentrate. Uncommitted production is expected to be delivered locally in the spot market to allow for production variances and inventory management."
+  }
+]

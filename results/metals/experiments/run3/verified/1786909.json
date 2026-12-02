@@ -1,0 +1,20 @@
+[
+  {
+    "company": "Sibanye-Stillwater",
+    "counterparty": "Rand Refinery",
+    "relationship": "customer",
+    "quote": "Sibanye-Stillwater has appointed Rand Refinery Proprietary Limited (Rand Refinery) to refine all of Sibanye-Stillwater\u2019s South African- produced gold. Rand Refinery is a private company in which Sibanye-Stillwater together with its subsidiary DRDGOLD Limited holds an effective 44.4% interest, with the remaining interests held by other South African gold producers. Sibanye-Stillwater\u2019s treasury department then sells the gold at a price benchmarked against the London morning or afternoon price fixing. Two business days after the sale of gold, Sibanye-Stillwater receives a payment in US dollars equal to the value of the gold as calculated at the price set by the London price fixing at the time of the sale. Rand Refinery then invoices Sibanye-Stillwater for the refining charges. For details on the transactions and balances between Sibanye-Stillwater and Rand Refinery for the fiscal years ended 31 December 2025, 2024 and 2023, see \u2013 Annual Financial Report \u2013 Consolidated financial statements \u2013 Notes to the consolidated financial statements \u2013 Note 37 Related-party transactions . For the period between 1 January 2026 and 31 March 2026, the following are the transactions and balances between Sibanye-Stillwater and Rand Refinery: Sibanye-Stillwater did not receive any dividends or interest income, Sibanye-Stillwater had R406 m illion sales of gold and Sibanye- Stillwater incurred R9 million in refining fees. As of 31 March 2026, Sibanye-Stillwater had R7 million of trade payables relating to Rand Refinery. Rand Refinery is accredited by the London Bullion Market Association (LBMA) and maintains Good Delivery status."
+  },
+  {
+    "company": "Sibanye-Stillwater",
+    "counterparty": "Valterra Platinum",
+    "relationship": "customer",
+    "quote": "Concentrate from the Platinum mile PGM operation is purchased by Valterra Platinum. 4E PGMs from the Rustenburg operations (and from the Kroondal operations with effect from 1 September 2024) are toll refined by Valterra Platinum and returned to Sibanye-Stillwater in concentrate form for sale. Refined PGMs are sold by Sibanye-Stillwater directly to customers (4E from Rustenburg and 6E from Marikana), with International Commercial Terms (Incoterms) varying based on specific customer requirements. Payments are primarily received in US dollars, and payment terms vary depending on the nature of the sale and a customer\u2019s credit rating and range from pre-payment up to four days from delivery."
+  },
+  {
+    "company": "Sibanye-Stillwater",
+    "counterparty": "Franco-Nevada",
+    "relationship": "customer",
+    "quote": "On 28 February 2025, Sibanye-Stillwater completed a US$500 million streaming agreement with Franco-Nevada (Barbados) Corporation, a wholly-owned subsidiary of Franco-Nevada Corporation (Franco-Nevada) in exchange for the sale of gold and platinum streams with reference to the Marikana, Kroondal and Rustenburg operations."
+  }
+]

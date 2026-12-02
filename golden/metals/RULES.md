@@ -129,6 +129,10 @@ For this project I built the golden dataset myself. In production, it should be 
 
 - **Central bank announcements:** central banks that buy metal, such as the Bank of Ghana, are excluded for now. Decide how to treat central bank announcements, for example Ghana's proposed mandatory sale of 20% of large miners' production to the government, and whether any central bank purchase should count.
 
+- **verify.py and malformed rows:** a row with a missing field (for example no `counterparty`) currently makes `verify.py` crash. It should count that row as a failed row and carry on. Seen once in a metals extract run, where the model left `counterparty` out of every Newmont row.
+
+- **Repeat runs in the gate:** the gate should run each prompt version 2 to 3 times and compare average scores. Single runs at temperature 0 varied enough to hide whether a rule helped (see `results/metals/experiments.md`).
+
 ## Change log
 
 - Initial rules written before labelling the first filing.
