@@ -1,0 +1,80 @@
+[
+  {
+    "company": "Gold Fields",
+    "counterparty": "Perth Mint",
+    "relationship": "customer",
+    "quote": "In Australia, all gold produced by Gruyere, Granny Smith, St. Ives and Agnew, each owned by an Australian operating company, is refined by the Perth Mint in Western Australia."
+  },
+  {
+    "company": "Gold Fields",
+    "counterparty": "Perth Mint",
+    "relationship": "customer",
+    "quote": "In Australia, all gold produced by Gruyere, Granny Smith, St. Ives and Agnew, each owned by an Australian operating company, is refined by the Perth Mint in Western Australia. The Perth Mint applies competitive charges for the collection, transport and refining services. The Perth Mint takes responsibility for the unrefined gold at collection from each of the operations where they engage a sub-contractor, Brinks Australia."
+  },
+  {
+    "company": "Gold Fields",
+    "counterparty": "Rand Refinery",
+    "relationship": "customer",
+    "quote": "The South Deep Joint Venture entered into a refining agreement with Rand Refinery Proprietary Limited (Rand Refinery) in 2013. Rand Refinery is a non-listed private company in which Gold Fields holds a 2.8% interest, with the remaining interests held by other South African gold producers."
+  },
+  {
+    "company": "Gold Fields",
+    "counterparty": "Rand Refinery",
+    "relationship": "customer",
+    "quote": "Pursuant to this refining agreement, Rand Refinery undertook, among other things, to: (i) refine all unrefined gold produced by South Deep; (ii) on each delivery date of unrefined gold to Rand Refinery, notify Gold Fields\u2019 treasury department in writing of the estimated gold and/or silver content of the unrefined gold so delivered, expressed in troy ounces; and (iii) retain the refined gold and the refined silver for South Deep pending written instructions from Gold Fields\u2019 treasury department that the refined gold and/or refined silver have been sold and may be delivered to the buyer in accordance with the buyer\u2019s instructions."
+  },
+  {
+    "company": "Gold Fields",
+    "counterparty": "Rand Refinery",
+    "relationship": "customer",
+    "quote": "Rand Refinery invoices South Deep with the refining charges, who then arranges for direct settlement to Rand Refinery."
+  },
+  {
+    "company": "Gold Fields",
+    "counterparty": "Rand Refinery",
+    "relationship": "customer",
+    "quote": "Silver is accumulated and sold on a quarterly basis by Gold Fields treasury to either Rand Refinery or to an authorised counterpart at a price benchmarked against the LBMA silver price."
+  },
+  {
+    "company": "Gold Fields",
+    "counterparty": "MKS",
+    "relationship": "customer",
+    "quote": "Gold produced at the Damang and Tarkwa mines is refined by MKS pursuant to refining agreements entered into by Abosso (in respect of the Damang mine) and Gold Fields Ghana (in respect of the Tarkwa mine) with MKS."
+  },
+  {
+    "company": "Gold Fields",
+    "counterparty": "MKS",
+    "relationship": "customer",
+    "quote": "Under these agreements, MKS collects the gold from either the Damang or Tarkwa mine and transports it either to its Switzerland refinery or to its Indian refinery where the gold is then refined."
+  },
+  {
+    "company": "Gold Fields",
+    "counterparty": "MKS",
+    "relationship": "customer",
+    "quote": "The MKS refinery in India will be the default designated refinery unless either party provides the other party with notice to the effect that a shipment of gold must be transported to MKS\u2019s refinery in Switzerland, provided that MKS shall only be entitled to provide Gold Fields with such notice if: (i) the arrival date of the gold at the refinery will fall on a day other than a business day in India or during a period of weak physical demand for gold in India; or (ii) the Indian import regulations for the gold have materially and adversely changed."
+  },
+  {
+    "company": "Gold Fields",
+    "counterparty": "MKS",
+    "relationship": "customer",
+    "quote": "The dor\u00e9 produced in Salares Norte is refined by MKS PAMP, under the refining and off-take agreement. The agreement is valid until 31 December 2026, with a possibility of renewal."
+  },
+  {
+    "company": "Gold Fields",
+    "counterparty": "MKS",
+    "relationship": "customer",
+    "quote": "According to the agreement, the dor\u00e9 produced in Salares Norte will be delivered to MKS\u2019 designated agent, under the FCA Incoterm (i.e. free carrier). The dor\u00e9 is transported to MKS\u2019 refineries in India or Switzerland."
+  },
+  {
+    "company": "Gold Fields",
+    "counterparty": "Japanese refinery",
+    "relationship": "customer",
+    "quote": "Gold Fields La Cima S.A. (La Cima) has two main long-term contracts for the sale of approximately 70% of concentrate from the Cerro Corona mine, one with a Japanese refinery and one with a European refinery."
+  },
+  {
+    "company": "Gold Fields",
+    "counterparty": "European refinery",
+    "relationship": "customer",
+    "quote": "Gold Fields La Cima S.A. (La Cima) has two main long-term contracts for the sale of approximately 70% of concentrate from the Cerro Corona mine, one with a Japanese refinery and one with a European refinery."
+  }
+]

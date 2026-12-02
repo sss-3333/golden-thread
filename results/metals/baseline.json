@@ -1,0 +1,8 @@
+{
+  "matched": 15,
+  "missed": 10,
+  "invented": 31,
+  "duplicates": 14,
+  "precision": 0.326,
+  "recall": 0.6
+}
