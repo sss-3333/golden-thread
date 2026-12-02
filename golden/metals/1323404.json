@@ -1,0 +1,92 @@
+[
+  {
+    "company": "Wheaton Precious Metals",
+    "counterparty": "Vale",
+    "relationship": "supplier",
+    "quote": "On February 28, 2013, Wheaton International entered into a PMPA (the “Salobo PMPA”) to acquire from Vale an amount of gold equal to 25% of the life of mine gold production from its currently producing Salobo mine (the “Salobo mine”), located in Brazil."
+  },
+  {
+    "company": "Wheaton Precious Metals",
+    "counterparty": "Hudbay Minerals",
+    "relationship": "supplier",
+    "quote": "On August 8, 2012, Wheaton International entered into a PMPA with Hudbay Minerals Inc. and its subsidiary Hudbay (BVI) Inc. (“Hudbay”) to acquire 100% of the life of mine payable silver production from the Constancia mine in Peru (the “Constancia mine”)."
+  },
+  {
+    "company": "Wheaton Precious Metals",
+    "counterparty": "First Majestic Silver",
+    "relationship": "supplier",
+    "quote": "In connection with First Majestic Silver Corp.’s (“First Majestic”) acquisition of all the issued and outstanding common shares of Primero Mining Corp. (the “Acquisition”), on May 10, 2018, the Company terminated the San Dimas SPA 4 and entered into a new precious metal purchase agreement with First Majestic (the “San Dimas PMPA”) to purchase an amount of gold equal to 25% of the life of mine payable gold production from the San Dimas mine plus an additional amount of gold equal to 25% of the life of mine payable silver production from the San Dimas mine converted to gold at a fixed gold to silver exchange ratio of 70:1."
+  },
+  {
+    "company": "Wheaton Precious Metals",
+    "counterparty": "Sibanye-Stillwater",
+    "relationship": "supplier",
+    "quote": "On July 16, 2018, Wheaton International entered into a PMPA (the “Stillwater PMPA”) to acquire from Sibanye Gold Limited (“Sibanye-Stillwater”) from the Stillwater and East Boulder mines located in Montana, United States (collectively referred to as the “Stillwater mines”) an amount of gold equal to 100% of the gold production and an amount of palladium equal to: (i) 4.5% of Stillwater mines palladium production until 375 Koz delivered to Wheaton; (ii) thereafter, 2.25% of Stillwater mines palladium production until 550 Koz delivered to Wheaton; and, (iii) 1% of Stillwater mines palladium production thereafter for the life of mine."
+  },
+  {
+    "company": "Wheaton Precious Metals",
+    "counterparty": "Artemis",
+    "relationship": "supplier",
+    "quote": "On December 13, 2021, the Company entered into a PMPA with Artemis (the “Blackwater Silver PMPA”) in respect of silver production from the Blackwater mine, located in British Columbia in Canada."
+  },
+  {
+    "company": "Wheaton Precious Metals",
+    "counterparty": "Aris Mining",
+    "relationship": "supplier",
+    "quote": "On November 5, 2020, Wheaton International entered into a PMPA (the “Marmato PMPA”) with Aris Mining Corporation (“Aris Mining”) in respect of the Marmato mine located in Colombia (the “Marmato mine”)."
+  },
+  {
+    "company": "Wheaton Precious Metals",
+    "counterparty": "B2Gold",
+    "relationship": "supplier",
+    "quote": "As a result of the repurchase, Wheaton is now entitled to acquire from Sabina an amount of gold equal to 2.78% of the gold production, until the delivery of approximately 87,100 ounces of gold, 1.44% of gold production thereafter until the delivery of 134,000 ounces of gold and 1.0% of gold production thereafter for the life of mine, and the production payment will increase to 22% of spot gold price once the value of gold delivered is equal to the adjusted upfront consideration of $83,750,000."
+  },
+  {
+    "company": "Wheaton Precious Metals",
+    "counterparty": "Capstone",
+    "relationship": "supplier",
+    "quote": "On December 11, 2020, Wheaton International entered into a new PMPA (the “New Cozamin PMPA”) with Capstone in respect of the Cozamin mine."
+  },
+  {
+    "company": "Wheaton Precious Metals",
+    "counterparty": "Newmont",
+    "relationship": "supplier",
+    "quote": "On July 24, 2007, Silver Wheaton Luxembourg entered into a PMPA (the “Peñasquito PMPA”) with Goldcorp Inc. (“Goldcorp”) and Minera Peñasquito, S.A. de C.V. (“Newmont Peñasquito”), a wholly owned subsidiary of Goldcorp, pursuant to which Silver Wheaton Luxembourg agreed to purchase 25% of the payable silver produced by Newmont Peñasquito from the Peñasquito mine located in Mexico (the “Peñasquito mine”) over its entire mine life, for upfront consideration of $485 million, plus a payment equal to the lesser of $3.90 per ounce of delivered silver (subject to an annual inflationary adjustment three years after commercial production commences) and the then prevailing market price per ounce of silver."
+  },
+  {
+    "company": "Wheaton Precious Metals",
+    "counterparty": "Glencore",
+    "relationship": "supplier",
+    "quote": "On November 3, 2015, Wheaton International entered into a PMPA (the “Antamina PMPA”) to acquire from Anani Investments Ltd. (“Anani”), a subsidiary of Glencore plc (“Glencore”), an amount of silver equal to 33.75% of the silver production from the Antamina mine in Peru until the delivery of 140 million ounces of silver and 22.5% of silver production thereafter for the life of mine at a fixed 100% payable rate."
+  },
+  {
+    "company": "Wheaton Precious Metals",
+    "counterparty": "Glencore",
+    "relationship": "customer",
+    "quote": "Under the terms of the Cobalt Sales Agreement, Wheaton has agreed to sell all cobalt purchased under the Voisey’s Bay PMPA to Glencore AG."
+  },
+  {
+    "company": "Wheaton Precious Metals",
+    "counterparty": "Lundin Mining",
+    "relationship": "supplier",
+    "quote": "In connection with the Silverstone Acquisition, on May 21, 2009, the Company acquired the existing PMPA (the “Neves-Corvo PMPA”) dated June 5, 2007 between Silverstone and Lundin Mining Corporation (“Lundin”) in respect of the Neves-Corvo mine in Portugal (the “Neves-Corvo mine”)."
+  },
+  {
+    "company": "Wheaton Precious Metals",
+    "counterparty": "Boliden",
+    "relationship": "supplier",
+    "quote": "In connection with the acquisition, Boliden has provided a corporate guarantee under the Zinkgruvan PMPA in replacement of the Lundin corporate guarantee."
+  },
+  {
+    "company": "Wheaton Precious Metals",
+    "counterparty": "I'M SGPS",
+    "relationship": "supplier",
+    "quote": "I’M SGPS SA (“I’M SGPS”) acquired the Aljustrel mine from Lundin and has provided Wheaton International with a corporate guarantee."
+  },
+  {
+    "company": "Wheaton Precious Metals",
+    "counterparty": "Equinox Gold",
+    "relationship": "supplier",
+    "quote": "On March 10, 2020, Leagold and Equinox Gold Corp. (“Equinox”) announced that they had completed their previously announced arrangement pursuant to which Equinox acquired all of the issued and outstanding shares of Leagold and assumed Leagold’s obligations under the Los Filos PMPA."
+  }
+]

@@ -10,16 +10,16 @@ This file defines exactly what counts as a correct answer for metals filings, an
 
 An automated check needs something trustworthy to compare against. An AI can't reliably grade its own work: using one AI to check another just moves the problem, because the checker can be wrong in the same ways. So the definition of "correct" comes from a human.
 
-I'm not a mining specialist, so these answers don't rely on my judgement. They rely on the written rules below, applied the same way to every filing. Where a case was unclear, I updated the rules rather than guessing.
+I'm not a mining specialist, so these answers don't rely on my judgement. They rely on the written rules below, applied the same way to every filing, with each answer reviewed by me. Where a case was unclear, I updated the rules rather than guessing.
 
 ## How the answers were produced
 
-For each filing in the golden dataset:
+I'm not a mining specialist, so I didn't label these by hand. Claude drafted every answer from the rules below, one filing at a time, and I confirmed or corrected each row before it was saved. For each filing in the golden dataset:
 
-1. **Fetch:** `SUBJECT=metals app/fetch.py` saved the relevant paragraphs from the company's latest annual report to `data/metals/filings/<id>.txt`. US miners file a 10-K, other foreign miners a 20-F, and Canadian miners a 40-F, whose annual information form and MD&A are in exhibits 99.1 and 99.2. This step uses a keyword search, not AI.
-2. **Label before the AI runs:** I read and reviewed (`SUBJECT=metals app/review.py`) that file and recorded every relationship that meets the rules below, with the sentence supporting it. I did this before running the AI reader, so its output couldn't influence my answers.
-3. **Check for filter misses:** I searched the full filing for "refin", "smelt", "stream", "PMPA", "offtake", "concentrate", "sold to" and the names of companies I'd found, to see whether the keyword filter had dropped anything. Misses are noted as filter problems, not AI problems, and fixed by updating the keywords.
-4. **Record unclear cases:** anything that didn't clearly fit a rule was decided by refining the rules, and noted in the change log at the bottom of this file.
+1. **Fetch:** `SUBJECT=metals app/fetch.py` saved the relevant paragraphs from the company's latest annual report to `data/metals/filings/<id>.txt`. US miners file a 10-K, other foreign miners a 20-F, and Canadian miners a 40-F, whose annual information form and MD&A are in exhibits 99.1 and 99.2. Customer tables, which have no sentences, are saved as one paragraph each: the introducing sentence followed by the rows as plain text. This step uses a keyword search, not AI reading.
+2. **Draft before the AI reader runs:** Claude read the saved file and drafted every relationship that meets the rules below, with the sentence supporting it, as a numbered table plus a list of borderline exclusions. The extraction AI (Azure OpenAI) was never run on these filings first, so its output couldn't influence the answers.
+3. **Check for filter misses:** the full filing was searched for "refin", "smelt", "stream", "PMPA", "offtake", "concentrate", "sold to" and the names of companies found, to see whether the keyword filter had dropped anything. Misses are noted as filter problems, not AI problems, and fixed by updating the keywords. Every quote was checked against the saved file with the same matching `verify.py` uses.
+4. **Human review:** I approved, rejected or corrected each row. Anything that didn't clearly fit a rule was decided by refining the rules, and noted in the change log at the bottom of this file.
 
 ## The rules
 
@@ -49,7 +49,7 @@ A named company that delivers metal, doré or concentrate to the filing company.
 - **Possible future relationships,** such as "may deliver" or "in discussions with"
 - **The company's own subsidiaries,** meaning companies it controls (more than 50%)
 - **Joint-venture partners in the same mine,** unless one sells metal to the other
-- **Government bodies and regulators,** including those collecting mining royalties or taxes
+- **Government bodies and regulators,** including those collecting mining royalties or taxes, and central banks that buy metal (for example the Bank of Ghana buying Gold Fields' gold), because they buy as a central bank, not as a commercial refiner or buyer
 - **Royalty holders,** since they receive a share of revenue, not metal
 - **Suppliers of equipment, energy, reagents, contract mining or other services,** since no metal passes to or from them
 
@@ -57,9 +57,13 @@ A named company that delivers metal, doré or concentrate to the filing company.
 
 - **Partly owned companies:** a company the filing company partly owns but doesn't control (less than 50%) counts as a normal counterparty, not a subsidiary. For example, Sibanye-Stillwater owns about 44% of Rand Refinery, so Rand Refinery is recorded as its customer.
 - **Refiners:** always recorded as customers, whether the filing describes them as refining for a fee, buying the gold, or both. A refiner is never recorded as a supplier just because it provides a refining service.
+- **Subsidiaries of the counterparty:** when a filing names a wholly-owned subsidiary of the other company, record the parent's trading name in the answer key, for example Wheaton Precious Metals, not Wheaton International. `app/score.py` has an alias so either name scores the same.
+- **The relationship type decides:** the same company can be excluded in one filing and a counterparty in another. Franco-Nevada is excluded from Newmont's answers because it holds a royalty there and receives a share of revenue, not metal. In Sibanye-Stillwater's filing it holds a stream and receives gold and platinum, so it is a customer.
 - **Streams:** the same agreement appears in both companies' filings. In the miner's filing, the streaming company is a customer; in the streaming company's filing, the miner is a supplier.
 - **Operating subsidiaries:** when a filing names the subsidiary that runs a mine (such as "Newmont Peñasquito"), record the parent company's name, so one company isn't split into several.
 - **Past relationships:** count only if the filing describes them as current during the year covered.
+- **Streams with no delivery in the covered year:** excluded, for example development-stage projects or deliveries that start after year end. This is a known gap: the delivery table that shows which streams delivered metal is not in the saved file, so the AI reader cannot see it and may list these streams, which would then score as invented.
+- **A company that changes owner during the year:** both owners count if each held the mine while metal was delivered, for example Lundin and Boliden at Neves-Corvo and Zinkgruvan in 2025.
 - **The same company named more than once:** record it once per relationship type, using the clearest supporting sentence.
 - **A company that is both a customer and a supplier:** record both relationships separately.
 
@@ -71,7 +75,7 @@ Each sentence below is copied exactly from `data/metals/filings/`.
 
 > Sibanye-Stillwater has appointed Rand Refinery Proprietary Limited (Rand Refinery) to refine all of Sibanye-Stillwater’s South African- produced gold.
 
-Sibanye-Stillwater's gold goes to Rand Refinery to be refined, so Rand Refinery is a customer. Sibanye-Stillwater owns about 44% of it, which is less than control, so it is not a subsidiary. In the filing this sentence is split across two lines; the quote joins them with a space, which is how `app/verify.py` compares quotes.
+Sibanye-Stillwater's gold goes to Rand Refinery to be refined, so Rand Refinery is a customer. Sibanye-Stillwater owns about 44% of it, which is less than control, so it is not a subsidiary.
 
 **Wheaton buying Newmont's Peñasquito silver: customer** (`1164727.txt`)
 
@@ -101,7 +105,7 @@ Answers are stored in `golden/metals/<id>.json`, one file per filing, using the 
 - `company`: the filing company
 - `counterparty`: the other company, using its shortest common name without "Inc", "Corporation" or "Limited"
 - `relationship`: `customer` or `supplier`, describing what the counterparty is to the filing company
-- `quote`: the supporting sentence, copied exactly from `data/metals/filings/<id>.txt`
+- `quote`: the supporting sentence, copied exactly from `data/metals/filings/<id>.txt`. When no sentence names the customer and only a customer table does (for example "Customers with revenue in excess of 10% of total Sales"), the quote is the whole paragraph that `app/fetch.py` saves for that table: the sentence that introduces it, followed by its rows as plain text. Copy that paragraph exactly.
 
 ## How it's used
 
@@ -120,9 +124,21 @@ For this project I built the golden dataset myself. In production, it should be 
 - **When the AI fails on a new kind of filing,** that filing is labelled using these rules and added to the dataset, so the test keeps up with real use.
 - **When a rule changes,** existing answers are re-checked against it, and the change is recorded below.
 
+## To do
+
+- **Central bank announcements:** central banks that buy metal, such as the Bank of Ghana, are excluded for now. Decide how to treat central bank announcements, for example Ghana's proposed mandatory sale of 20% of large miners' production to the government, and whether any central bank purchase should count.
+
 ## Change log
 
 - Initial rules written before labelling the first filing.
 - Refiners, smelters and toll processors are recorded as customers, not suppliers, because the metal goes to them.
 - Royalty holders and suppliers of equipment, energy, reagents, contract mining or services are excluded, because no metal passes to or from them.
 - Companies owned less than 50% count as normal counterparties, not subsidiaries.
+- A quote may be a customer table saved by `fetch.py` as one paragraph (the introducing sentence followed by its rows) when no sentence names the customer. Added when Newmont's largest customers, Standard Chartered and JPMorgan Chase, turned out to be named only in a table.
+- Central banks that buy metal (the Bank of Ghana) are excluded as government bodies; central bank announcements are on the to-do list.
+- `fetch.py` now joins the printed-line fragments of 20-F text into whole paragraphs and keeps "refined by" and "refining agreement" text. Found while labelling Gold Fields, where the Perth Mint's refining of all Australian gold had been dropped.
+- When a filing names a wholly-owned subsidiary of the counterparty, the answer key uses the parent's trading name (Wheaton Precious Metals, not Wheaton International), and `score.py` aliases the subsidiary name.
+- Recorded that the relationship type decides: Franco-Nevada is excluded as a royalty holder at Newmont but is a customer, as a stream counterparty, at Sibanye-Stillwater.
+- Streams with no metal delivered in the covered year are excluded. Known gap: the delivery table is not in the saved file, so the AI cannot see it. Decided while labelling Wheaton.
+- Sabina is recorded as B2Gold (its parent), with a `score.py` alias; metals prompt now includes the parent-trading-name rule for wholly-owned subsidiaries.
+- Rewrote "How the answers were produced" to say Claude drafted the answers from these rules and I confirmed or corrected each one.

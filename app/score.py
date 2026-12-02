@@ -11,6 +11,8 @@ ALIASES = {
     "taiwan semiconductor manufacturing": "tsmc",
     "samsung electronics": "samsung",
     "micron technology": "micron",
+    "wheaton international": "wheaton precious metals",
+    "sabina": "b2gold",
 }
 
 

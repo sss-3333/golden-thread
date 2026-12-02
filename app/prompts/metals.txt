@@ -25,9 +25,11 @@ Rules for your answer:
 - "relationship" is what the counterparty is TO {company}: "customer" if {company}'s metal, doré or concentrate goes to it, "supplier" if it delivers metal, doré or concentrate to {company}.
 - Refiners, smelters and toll processors are always customers, never suppliers.
 - If the filing names the subsidiary that runs a mine, use the parent company's name.
+- If the filing names a wholly-owned subsidiary of the other company, use the parent's trading name (for example "Wheaton Precious Metals", not "Wheaton International").
 - Only include relationships the filing describes as current during the year covered.
 - Use the shortest common company name, with no "Inc", "Corp" or "Ltd" (for example "Newmont", not "Newmont Corporation").
 - "quote" must be ONE sentence copied EXACTLY, word for word, from the text below. Do not shorten, paraphrase or combine sentences.
+- If a customer is named only in a table of customers, the quote is the whole paragraph that holds the table (the sentence introducing it, followed by its rows), copied exactly.
 - Record each counterparty once per relationship type.
 - A company the filing company partly owns but doesn't control (less than 50%) counts as a normal counterparty, not a subsidiary.
 
