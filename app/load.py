@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import sys
 from functools import cache
 from pathlib import Path
 
@@ -60,6 +61,11 @@ def source_url(cik):
 
 
 if __name__ == "__main__":
+    if "--publishes" in sys.argv:
+        # Exit 0 if this subject's AI output is published, 1 if the answer keys are shown instead.
+        folder, reason = source_folder(SUBJECT)
+        print(f"{SUBJECT}: {'published' if folder.startswith('data/') else 'blocked'} because {reason}")
+        sys.exit(0 if folder.startswith("data/") else 1)
     driver = GraphDatabase.driver(
         os.environ["NEO4J_URI"], auth=(os.environ["NEO4J_USER"], os.environ["NEO4J_PASSWORD"])
     )

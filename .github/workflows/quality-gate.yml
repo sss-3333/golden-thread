@@ -30,13 +30,19 @@ jobs:
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
-      - name: Extract, verify and score each subject
+      - name: Extract, verify and score each subject several times
         shell: bash
         run: |
+          runs=$(python -c 'import json; print(json.load(open("app/config.json"))["gate_runs"])')
           for subject in semis metals; do
-            SUBJECT=$subject python app/extract.py
-            SUBJECT=$subject python app/verify.py
-            SUBJECT=$subject python app/score.py
+            mkdir -p "data/$subject/runs"
+            for run in $(seq 1 "$runs"); do
+              echo "== $subject, run $run"
+              SUBJECT=$subject python app/extract.py
+              SUBJECT=$subject python app/verify.py
+              SUBJECT=$subject python app/score.py
+              cp "data/$subject/score.json" "data/$subject/runs/score_$run.json"
+            done
           done
 
       - name: Quality gate

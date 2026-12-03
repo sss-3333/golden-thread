@@ -130,10 +130,6 @@ For this project I built the golden dataset myself. In production, it should be 
 
 - **Central bank announcements:** central banks that buy metal, such as the Bank of Ghana, are excluded for now. Decide how to treat central bank announcements, for example Ghana's proposed mandatory sale of 20% of large miners' production to the government, and whether any central bank purchase should count.
 
-- **verify.py and malformed rows:** a row with a missing field (for example no `counterparty`) currently makes `verify.py` crash. It should count that row as a failed row and carry on. Seen once in a metals extract run, where the model left `counterparty` out of every Newmont row.
-
-- **Repeat runs in the gate:** the gate should run each prompt version 2 to 3 times and compare average scores. Single runs at temperature 0 varied enough to hide whether a rule helped (see `results/metals/experiments.md`).
-
 - **Summaries on AKS:** the AKS alerts CronJob needs an Azure identity before `SUMMARISE=1` can be turned on there (part of the Terraform identity item).
 
 ## Change log
@@ -152,3 +148,4 @@ For this project I built the golden dataset myself. In production, it should be 
 - Rewrote "How the answers were produced" to say Claude drafted the answers from these rules and I confirmed or corrected each one.
 - Hemlo Mining added to Wheaton's answers as a supplier: the MD&A credits the Hemlo PMPA for 2025 production, so metal passed in 2025.
 - A joint venture's own buyer or refiner is not a counterparty of the partner company (Impala Platinum and Zimplats at Mimosa, in Sibanye-Stillwater's filing). `score.py` gained aliases for MKS, Hudbay and First Majestic.
+- The quality gate now runs each subject 3 times and passes if the median precision and recall are within 5 points of the baseline (`gate_runs` and `gate_margin` in `app/config.json`); rows with a missing field are rejected by `verify.py` instead of crashing it.

@@ -6,4 +6,4 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY --chown=app . .
 USER app
-CMD ["sh", "-c", "for s in semis metals; do SUBJECT=$s python app/extract.py && SUBJECT=$s python app/verify.py && SUBJECT=$s python app/load.py || exit 1; done"]
+CMD ["sh", "app/pipeline.sh"]
