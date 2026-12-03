@@ -113,6 +113,7 @@ Answers are stored in `golden/metals/<id>.json`, one file per filing, using the 
 - **Accuracy:** the AI's relationships are compared with these answers, to count how many it got right, how many it invented, and how many it missed.
 - **Consistency:** the AI reader runs on each golden filing 3 times, to measure how often it returns the same relationships.
 - **The quality gate:** if either score drops after a prompt or model change, CI blocks the change and the live version keeps running.
+- **The graph:** until metals extraction passes the quality gate, `app/load.py` loads the metals view from these answer keys, not from the AI's verified output.
 
 The human effort is small and only happens once: these answers are saved and reused to test every future change automatically.
 
