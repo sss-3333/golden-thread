@@ -1,3 +1,4 @@
+import json
 import os
 import re
 import sys
@@ -124,5 +125,9 @@ if __name__ == "__main__":
     out = Path(f"data/{SUBJECT}/filings") / f"{cik}.txt"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(f"SOURCE: {url}\n\n" + "\n\n".join(paragraphs))
+    # Keep the form beside the filings, so the public feed can be built from repo files alone.
+    forms = Path(f"data/{SUBJECT}/forms.json")
+    known = json.loads(forms.read_text()) if forms.exists() else {}
+    forms.write_text(json.dumps({**known, str(cik): form}, indent=2, sort_keys=True) + "\n")
     print(url)
     print(f"{len(paragraphs)} relevant paragraphs saved to {out}")
