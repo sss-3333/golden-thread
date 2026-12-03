@@ -1,8 +1,23 @@
 {
-  "matched": 19,
-  "missed": 7,
-  "invented": 27,
-  "duplicates": 14,
-  "precision": 0.413,
-  "recall": 0.731
+  "precision": 0.46,
+  "recall": 0.67,
+  "runs": {
+    "precision": [
+      0.6,
+      0.45,
+      0.46,
+      0.49,
+      0.44,
+      0.46
+    ],
+    "recall": [
+      0.69,
+      0.69,
+      0.65,
+      0.73,
+      0.65,
+      0.62
+    ]
+  },
+  "source": "median of six quality-gate runs of the unchanged metals prompt (PR #43 and PR #45)"
 }
