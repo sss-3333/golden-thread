@@ -44,3 +44,36 @@ jobs:
         run: |
           az acr login --name "$ACR_NAME"
           docker push "$IMAGE"
+  feed:
+    # Publish the public JSON feed after each merge to main.
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    env:
+      FEED_ACCOUNT: goldenthreadfeed
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build the feed
+        run: python app/export.py
+
+      - name: Log in to Azure as the feed identity
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_FEED_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Upload the feed
+        run: |
+          az storage blob upload-batch --auth-mode login --account-name "$FEED_ACCOUNT" \
+            --destination feed --destination-path v1 --source out/feed/v1 \
+            --content-type application/json --overwrite

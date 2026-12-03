@@ -120,6 +120,9 @@ To automate it:
 - move the identity link into the platform's Terraform
 - keep the secrets in Azure Key Vault
 - add a job that automatically repopulates the graph after each deploy.
+- the AKS OIDC issuer changes when AKS is rebuilt, so the rebuild must update `aks_oidc_issuer` in [infra/terraform.tfvars](infra/terraform.tfvars); a plan run with the old value would point the pipeline's identity at a cluster that no longer exists
+
+Possible hardening: turn off shared keys on the feed storage account (`shared_access_key_enabled = false`, with `storage_use_azuread = true` in the provider), since uploads already use Entra ID.
 
 ## Cost
 
@@ -196,7 +199,8 @@ Bring up the platform: [trackance-aks](https://github.com/sss-3333/trackance-aks
 1. Link the pipeline identity to the new cluster:
 ```bash
 az aks get-credentials -g rg-trackance-aks -n aks-trackance-aks --overwrite-existing
-terraform -chdir=infra apply -var "aks_oidc_issuer=$(az aks show -g rg-trackance-aks -n aks-trackance-aks --query oidcIssuerProfile.issuerUrl -o tsv)"
+echo "aks_oidc_issuer = \"$(az aks show -g rg-trackance-aks -n aks-trackance-aks --query oidcIssuerProfile.issuerUrl -o tsv)\"" > infra/terraform.tfvars
+terraform -chdir=infra apply
 ```
 
 2. Create the secrets (set `NEO4J_PASSWORD` and `SEC_USER_AGENT` first):
