@@ -41,6 +41,15 @@ def form(source):
     return re.search(r"CONFORMED SUBMISSION TYPE:\s*(\S+)", headers).group(1)
 
 
+def source_folder(subject):
+    # Publish the AI's output only if this subject's baseline precision clears the bar; otherwise show the answer keys.
+    bar = json.loads(Path("app/config.json").read_text())["publish_precision"]
+    precision = json.loads(Path(f"results/{subject}/baseline.json").read_text())["precision"]
+    if precision >= bar:
+        return f"data/{subject}/verified", f"baseline precision {precision:.0%} is at least {bar:.0%}"
+    return f"golden/{subject}", f"baseline precision {precision:.0%} is below {bar:.0%}"
+
+
 def company_id(name):
     return key({"counterparty": name, "relationship": ""})[0]
 
@@ -58,8 +67,8 @@ if __name__ == "__main__":
     with driver.session() as session:
         if SUBJECT == "semis":
             session.run(BACKFILL)
-        # Metals extraction hasn't passed the quality gate yet, so the metals view loads the answer keys.
-        folder = "golden/metals" if SUBJECT == "metals" else f"data/{SUBJECT}/verified"
+        folder, reason = source_folder(SUBJECT)
+        print(f"{SUBJECT}: loading {folder} because {reason}")
         for path in sorted(Path(folder).glob("*.json")):
             source = source_url(path.stem)
             for r in json.loads(path.read_text()):

@@ -1,17 +1,21 @@
 import json
-import os
 import sys
 from pathlib import Path
 
-SUBJECT = os.environ.get("SUBJECT", "semis")
-baseline = json.loads(Path(f"results/{SUBJECT}/baseline.json").read_text())
-current = json.loads(Path(f"data/{SUBJECT}/score.json").read_text())
+SUBJECTS = ("semis", "metals")
+BAR = json.loads(Path("app/config.json").read_text())["publish_precision"]
 
 failed = False
-for metric in ("precision", "recall"):
-    passed = current[metric] >= baseline[metric]
+print("| Subject | Precision | Recall | Gate | Graph |")
+print("|---|---|---|---|---|")
+for subject in SUBJECTS:
+    baseline = json.loads(Path(f"results/{subject}/baseline.json").read_text())
+    current = json.loads(Path(f"data/{subject}/score.json").read_text())
+    passed = all(current[m] >= baseline[m] for m in ("precision", "recall"))
     failed = failed or not passed
-    print(f"{'PASS' if passed else 'FAIL'} {metric}: {current[metric]:.0%} (baseline {baseline[metric]:.0%})")
-print(f"duplicates: {current['duplicates']} (baseline {baseline['duplicates']})")
+    # Same rule as load.py: the AI's output is published only if the baseline precision clears the bar.
+    graph = "published" if baseline["precision"] >= BAR else "blocked from publishing (answer keys shown)"
+    print(f"| {subject} | {current['precision']:.0%} (baseline {baseline['precision']:.0%}) "
+          f"| {current['recall']:.0%} (baseline {baseline['recall']:.0%}) | {'PASS' if passed else 'FAIL'} | {graph} |")
 
 sys.exit(1 if failed else 0)
