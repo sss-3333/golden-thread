@@ -2,3 +2,4 @@ node_modules/
 .next/
 .feed-cache/
 next-env.d.ts
+AGENTS.md
