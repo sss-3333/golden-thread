@@ -22,6 +22,7 @@ RETURN c.name AS name, r.quote AS quote, r.source AS source, r.found_by AS found
 """
 ALERTS = """
 MATCH (c:Company)-[:FILED]->(e:Event)
+WHERE coalesce(e.summary_status, '') <> 'no text'
 OPTIONAL MATCH (c)-[:SUPPLIES]-(n)
 WITH c, e, collect(DISTINCT n) AS partners
 WHERE $id IS NULL OR c.id = $id OR any(p IN partners WHERE p.id = $id)

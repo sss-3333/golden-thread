@@ -134,6 +134,8 @@ For this project I built the golden dataset myself. In production, it should be 
 
 - **Repeat runs in the gate:** the gate should run each prompt version 2 to 3 times and compare average scores. Single runs at temperature 0 varied enough to hide whether a rule helped (see `results/metals/experiments.md`).
 
+- **Summaries on AKS:** the AKS alerts CronJob needs an Azure identity before `SUMMARISE=1` can be turned on there (part of the Terraform identity item).
+
 ## Change log
 
 - Initial rules written before labelling the first filing.
