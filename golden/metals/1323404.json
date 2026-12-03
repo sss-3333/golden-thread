@@ -33,7 +33,11 @@
     "company": "Wheaton Precious Metals",
     "counterparty": "Aris Mining",
     "relationship": "supplier",
-    "quote": "On November 5, 2020, Wheaton International entered into a PMPA (the “Marmato PMPA”) with Aris Mining Corporation (“Aris Mining”) in respect of the Marmato mine located in Colombia (the “Marmato mine”)."
+    "quote": "On November 5, 2020, Wheaton International entered into a PMPA (the “Marmato PMPA”) with Aris Mining Corporation (“Aris Mining”) in respect of the Marmato mine located in Colombia (the “Marmato mine”).",
+    "metals": [
+      "gold",
+      "silver"
+    ]
   },
   {
     "company": "Wheaton Precious Metals",
@@ -45,7 +49,11 @@
     "company": "Wheaton Precious Metals",
     "counterparty": "Capstone",
     "relationship": "supplier",
-    "quote": "On December 11, 2020, Wheaton International entered into a new PMPA (the “New Cozamin PMPA”) with Capstone in respect of the Cozamin mine."
+    "quote": "On December 11, 2020, Wheaton International entered into a new PMPA (the “New Cozamin PMPA”) with Capstone in respect of the Cozamin mine.",
+    "metals": [
+      "gold",
+      "silver"
+    ]
   },
   {
     "company": "Wheaton Precious Metals",
@@ -69,19 +77,28 @@
     "company": "Wheaton Precious Metals",
     "counterparty": "Lundin Mining",
     "relationship": "supplier",
-    "quote": "In connection with the Silverstone Acquisition, on May 21, 2009, the Company acquired the existing PMPA (the “Neves-Corvo PMPA”) dated June 5, 2007 between Silverstone and Lundin Mining Corporation (“Lundin”) in respect of the Neves-Corvo mine in Portugal (the “Neves-Corvo mine”)."
+    "quote": "In connection with the Silverstone Acquisition, on May 21, 2009, the Company acquired the existing PMPA (the “Neves-Corvo PMPA”) dated June 5, 2007 between Silverstone and Lundin Mining Corporation (“Lundin”) in respect of the Neves-Corvo mine in Portugal (the “Neves-Corvo mine”).",
+    "metals": [
+      "silver"
+    ]
   },
   {
     "company": "Wheaton Precious Metals",
     "counterparty": "Boliden",
     "relationship": "supplier",
-    "quote": "In connection with the acquisition, Boliden has provided a corporate guarantee under the Zinkgruvan PMPA in replacement of the Lundin corporate guarantee."
+    "quote": "In connection with the acquisition, Boliden has provided a corporate guarantee under the Zinkgruvan PMPA in replacement of the Lundin corporate guarantee.",
+    "metals": [
+      "silver"
+    ]
   },
   {
     "company": "Wheaton Precious Metals",
     "counterparty": "I'M SGPS",
     "relationship": "supplier",
-    "quote": "I’M SGPS SA (“I’M SGPS”) acquired the Aljustrel mine from Lundin and has provided Wheaton International with a corporate guarantee."
+    "quote": "I’M SGPS SA (“I’M SGPS”) acquired the Aljustrel mine from Lundin and has provided Wheaton International with a corporate guarantee.",
+    "metals": [
+      "silver"
+    ]
   },
   {
     "company": "Wheaton Precious Metals",

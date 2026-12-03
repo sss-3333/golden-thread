@@ -73,7 +73,8 @@ if __name__ == "__main__":
                     buyer=buyer, buyer_id=company_id(buyer),
                     quote=r["quote"], source=source, reported_by=r["company"],
                     subject=SUBJECT, form=form(source),
-                    metals_mentioned=metals_mentioned(r["quote"]) if SUBJECT == "metals" else None,
+                    # An answer-key row may carry a "metals" list taken from elsewhere in the filing; otherwise use the quote.
+                    metals_mentioned=(r.get("metals") or metals_mentioned(r["quote"])) if SUBJECT == "metals" else None,
                 )
                 count += 1
     driver.close()

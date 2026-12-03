@@ -3,7 +3,11 @@
     "company": "Gold Fields",
     "counterparty": "Rand Refinery",
     "relationship": "customer",
-    "quote": "The South Deep Joint Venture entered into a refining agreement with Rand Refinery Proprietary Limited (Rand Refinery) in 2013."
+    "quote": "The South Deep Joint Venture entered into a refining agreement with Rand Refinery Proprietary Limited (Rand Refinery) in 2013.",
+    "metals": [
+      "gold",
+      "silver"
+    ]
   },
   {
     "company": "Gold Fields",
