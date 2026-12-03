@@ -109,18 +109,12 @@ The site lives at [golden-thread.labs.trackance.co.uk](https://golden-thread.lab
 
 ## Bringing it live
 
-To keep costs down, I destroy the platform between sessions. Bringing it back is the platform's [Terraform Apply](https://github.com/sss-3333/trackance-aks/actions), Terraform recreates the infrastructure, and Argo CD restores the applications from Git.
+To keep costs down, I destroy the platform between sessions. The platform's [Terraform Apply](https://github.com/sss-3333/trackance-aks/actions) recreates the infrastructure, Argo CD restores the applications from Git, and Golden Thread then fills its own graph: a [refill Job](gitops/refill.yaml) loads both subjects and their events after each sync, with no model calls, and the secrets come from [Key Vault](infra/keyvault.tf) through the CSI driver.
 
-Three steps for Golden Thread:
-- re-link the pipeline's [identity](infra/pipeline.tf) to the new cluster
-- recreate the two Kubernetes secrets
-- run the pipeline job once to fill the graph. ArgoCD redeploys everything else from [gitops/](gitops/).
-
-To automate it: 
-- move the identity link into the platform's Terraform
-- keep the secrets in Azure Key Vault
-- add a job that automatically repopulates the graph after each deploy.
-- the AKS OIDC issuer changes when AKS is rebuilt, so the rebuild must update `aks_oidc_issuer` in [infra/terraform.tfvars](infra/terraform.tfvars); a plan run with the old value would point the pipeline's identity at a cluster that no longer exists
+What's still manual:
+- **Point the identities at the new cluster:** run [infra/sync-issuer.sh](infra/sync-issuer.sh). The cluster's OIDC issuer changes on every rebuild; the script writes it to `infra/terraform.tfvars` and updates only the federated credentials.
+- **Restore the Web investigator links:** replay the saved research with Parallel's API (step 3 below), which needs an API key and costs a little.
+- **Bump the API image:** `gitops/api.yaml` pins an image by commit, so a new API version needs a one-line PR. The Jobs and CronJobs run the latest `main` image.
 
 Possible hardening: turn off shared keys on the feed storage account (`shared_access_key_enabled = false`, with `storage_use_azuread = true` in the provider), since uploads already use Entra ID.
 
@@ -196,30 +190,22 @@ Then open http://localhost:8000.
 
 Bring up the platform: [trackance-aks](https://github.com/sss-3333/trackance-aks) → Actions → **Terraform Apply**
 
-1. Link the pipeline identity to the new cluster:
+1. Point the identities at the new cluster:
 ```bash
 az aks get-credentials -g rg-trackance-aks -n aks-trackance-aks --overwrite-existing
-echo "aks_oidc_issuer = \"$(az aks show -g rg-trackance-aks -n aks-trackance-aks --query oidcIssuerProfile.issuerUrl -o tsv)\"" > infra/terraform.tfvars
-terraform -chdir=infra apply
+./infra/sync-issuer.sh
 ```
 
-2. Create the secrets (set `NEO4J_PASSWORD` and `SEC_USER_AGENT` first):
+2. Argo CD deploys everything else. Neo4j and the API read their secrets from Key Vault, and the refill Job fills the graph and the events. To check:
 ```bash
-kubectl create namespace golden-thread
-kubectl -n golden-thread create secret generic neo4j-auth --from-literal=NEO4J_AUTH="neo4j/$NEO4J_PASSWORD" --from-literal=NEO4J_PASSWORD="$NEO4J_PASSWORD"
-kubectl -n golden-thread create secret generic sec --from-literal=SEC_USER_AGENT="$SEC_USER_AGENT"
-```
-
-3. Argo CD deploys everything else. Once `neo4j-0` is running, fill the graph and the events:
-```bash
-kubectl -n golden-thread create job run-1 --from=cronjob/pipeline
-kubectl -n golden-thread wait --for=condition=complete job/run-1 --timeout=15m
-kubectl -n golden-thread create job alerts-1 --from=cronjob/alerts
+kubectl -n golden-thread wait --for=condition=complete job/refill --timeout=15m
 ```
 
 The site is then live at https://golden-thread.labs.trackance.co.uk.
 
-### 4. Restore the Web investigator links (Parallel's Web API)
+The secrets only need setting once, since Key Vault outlives the cluster: `./infra/seed-secrets.sh` (reads `NEO4J_PASSWORD` and `SEC_USER_AGENT` from the environment).
+
+### 3. Restore the Web investigator links (Parallel's Web API)
 
 The [Web investigator](#web-investigator) links live in Neo4j on AKS, so they're lost when the platform is destroyed. This replays the saved research in `data/semis/agent/` and re-checks every quote with Parallel's Extract API, without new web searches.
 

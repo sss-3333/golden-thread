@@ -26,6 +26,8 @@ MERGE (e:Event {url: $url})
 SET e.date = $date, e.items = $items, e.form = $form, e.subject = $subject
 MERGE (c)-[:FILED]->(e)
 """
+# In the cluster, new summaries can't be written back to the repo, so the graph also records what's done.
+DONE = "MATCH (e:Event {url: $url}) RETURN e.summary_status IS NOT NULL AS done"
 SUMMARY = """
 MATCH (e:Event {url: $url})
 SET e.summary = $summary, e.quote = $quote, e.type = $type, e.summary_status = $summary_status, e.quote_source = $quote_source
@@ -112,7 +114,7 @@ with driver.session() as session:
             session.run(SAVE, company=company, name=name, subject=SUBJECT, **event)
             saved += 1
             url = event["url"]
-            if SUMMARISE and url not in events:
+            if SUMMARISE and url not in events and not session.run(DONE, url=url).single()["done"]:
                 result = summarise(name, event)
                 events[url] = {"company": name, "date": event["date"], "form": event["form"], "items": event["items"], **result}
                 print(f"{name} {event['date']} {event['form']}: summary {result['summary_status']}")

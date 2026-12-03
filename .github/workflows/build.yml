@@ -44,6 +44,9 @@ jobs:
         run: |
           az acr login --name "$ACR_NAME"
           docker push "$IMAGE"
+          # The cluster's Jobs and CronJobs run the latest main image.
+          docker tag "$IMAGE" "${IMAGE%:*}:main"
+          docker push "${IMAGE%:*}:main"
   feed:
     # Publish the public JSON feed after each merge to main.
     if: github.event_name == 'push'
