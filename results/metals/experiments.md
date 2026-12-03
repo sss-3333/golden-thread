@@ -27,3 +27,15 @@ After setting the metals baseline (step A, commit `f8a1157`: precision 41%, reca
 ## Conclusion
 
 With 26 answer-key rows, run-to-run variation at temperature 0 is larger than the effect of a single rule: one filing returning nothing outweighed the gains elsewhere. Prompt changes should be judged on the average of 2 to 3 runs per version, not on a single run (added to the to-do in `golden/metals/RULES.md`).
+
+## Baseline reset (median of six runs)
+
+The first metals baseline (precision 41%, recall 73%) came from a single extraction run. Six later quality-gate runs of the same, unchanged prompt (three on PR #43, three on PR #45) scored:
+
+| Run | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Precision | 60% | 45% | 46% | 49% | 44% | 46% |
+| Recall | 69% | 69% | 65% | 73% | 65% | 62% |
+
+The single-run recall of 73% was at the top of that range, so PR #45, which doesn't touch extraction, failed the gate on run-to-run variation alone (median recall 65%). The baseline is now the median of the six runs: precision 46%, recall 67%.
+

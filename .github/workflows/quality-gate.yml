@@ -15,15 +15,36 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # On pull requests the gate only re-runs extraction when something that affects it changed.
+      # The job itself always runs, so the required "quality-gate" check is always reported.
+      - name: Check whether extraction or scoring changed
+        id: changes
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          elif git diff --name-only "origin/${{ github.base_ref }}...HEAD" \
+              | grep -qE '^(app/prompts/|app/(extract|verify|score|gate)\.py$|golden/|results/)'; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Quality gate skipped: this pull request doesn't change extraction, scoring, answer keys or baselines." >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - uses: actions/setup-python@v5
+        if: steps.changes.outputs.run == 'true'
         with:
           python-version: "3.12"
 
       - name: Install dependencies
+        if: steps.changes.outputs.run == 'true'
         run: pip install -r requirements.txt
 
       - name: Log in to Azure
+        if: steps.changes.outputs.run == 'true'
         uses: azure/login@v2
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
@@ -31,6 +52,7 @@ jobs:
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
       - name: Extract, verify and score each subject several times
+        if: steps.changes.outputs.run == 'true'
         shell: bash
         run: |
           runs=$(python -c 'import json; print(json.load(open("app/config.json"))["gate_runs"])')
@@ -46,5 +68,6 @@ jobs:
           done
 
       - name: Quality gate
+        if: steps.changes.outputs.run == 'true'
         shell: bash
         run: python app/gate.py | tee -a "$GITHUB_STEP_SUMMARY"
