@@ -56,11 +56,14 @@ def company_id(name):
     return key({"counterparty": name, "relationship": ""})[0]
 
 
+# Only the investigator's own links are updated: a link a filing already reports keeps its filing quote and label.
 def save(r):
     db.execute_query(
         """MERGE (s:Company {id: $s}) ON CREATE SET s.name = $sn
            MERGE (c:Company {id: $c}) ON CREATE SET c.name = $cn
-           MERGE (s)-[x:SUPPLIES]->(c) SET x.quote = $quote, x.source = $url, x.found_by = 'agent'""",
+           MERGE (s)-[x:SUPPLIES]->(c) ON CREATE SET x.found_by = 'agent'
+           WITH x WHERE x.found_by = 'agent'
+           SET x.quote = $quote, x.source = $url""",
         s=company_id(r["supplier"]), sn=r["supplier"],
         c=company_id(r["customer"]), cn=r["customer"], quote=r["quote"], url=r["url"])
 

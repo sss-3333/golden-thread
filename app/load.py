@@ -17,7 +17,9 @@ MERGE (b:Company {id: $buyer_id}) ON CREATE SET b.name = $buyer
 MERGE (s)-[r:SUPPLIES {subject: $subject, reported_by: $reported_by}]->(b)
 SET r.quote = $quote, r.source = $source, r.form = $form,
     r.metals_mentioned = $metals_mentioned
+REMOVE r.found_by
 """
+# A filing always wins: when the Web investigator also found this link, the filing's quote and "Filing" label are kept.
 # Relationships loaded before subjects existed are semis; label them so the subject-aware MERGE doesn't duplicate them.
 BACKFILL = "MATCH ()-[r:SUPPLIES]->() WHERE r.subject IS NULL SET r.subject = 'semis'"
 METALS = re.compile(r"\b(gold|silver|platinum|palladium|rhodium|pgms?|cobalt|copper|zinc|nickel|dor[ée])\b", re.I)

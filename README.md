@@ -203,7 +203,7 @@ kubectl -n golden-thread wait --for=condition=complete job/refill --timeout=15m
 
 The site is then live at https://golden-thread.labs.trackance.co.uk.
 
-The secrets only need setting once, since Key Vault outlives the cluster: `./infra/seed-secrets.sh` (reads `NEO4J_PASSWORD` and `SEC_USER_AGENT` from the environment).
+The secrets only need setting once, since Key Vault outlives the cluster: `./infra/seed-secrets.sh` copies them from the cluster's `neo4j-auth` and `sec` secrets.
 
 ### 3. Restore the Web investigator links (Parallel's Web API)
 
