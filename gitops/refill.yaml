@@ -1,0 +1,40 @@
+# Fills the graph after each Argo CD sync, so a fresh cluster needs no manual step.
+# Loads both subjects' relationships and their events (summaries from data/{subject}/events.json): no model calls.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: refill
+  annotations:
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: refill
+          image: trackanceaksacr.azurecr.io/golden-thread:main
+          imagePullPolicy: Always
+          command: ["sh", "-c", "for s in semis metals; do SUBJECT=$s python app/load.py && SUBJECT=$s python app/alerts.py || exit 1; done"]
+          env:
+            - name: NEO4J_URI
+              value: bolt://neo4j:7687
+            - name: NEO4J_USER
+              value: neo4j
+            - name: NEO4J_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: neo4j-auth
+                  key: NEO4J_PASSWORD
+            - name: SEC_USER_AGENT
+              valueFrom:
+                secretKeyRef:
+                  name: sec
+                  key: SEC_USER_AGENT
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 256Mi

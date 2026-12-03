@@ -24,7 +24,8 @@ spec:
           restartPolicy: Never
           containers:
             - name: pipeline
-              image: trackanceaksacr.azurecr.io/golden-thread:d3a19518939acbf7741f01e61e9a447635656384
+              image: trackanceaksacr.azurecr.io/golden-thread:main
+              imagePullPolicy: Always
               env:
                 - name: NEO4J_URI
                   value: bolt://neo4j:7687

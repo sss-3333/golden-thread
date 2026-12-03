@@ -13,6 +13,7 @@ spec:
       labels:
         app: neo4j
     spec:
+      serviceAccountName: app
       enableServiceLinks: false
       containers:
         - name: neo4j
@@ -41,6 +42,17 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /data
+            # Mounting the Key Vault secrets keeps neo4j-auth and sec synced as Kubernetes secrets.
+            - name: secrets
+              mountPath: /mnt/secrets
+              readOnly: true
+      volumes:
+        - name: secrets
+          csi:
+            driver: secrets-store.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              secretProviderClass: app-secrets
   volumeClaimTemplates:
     - metadata:
         name: data

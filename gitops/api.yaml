@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: trackanceaksacr.azurecr.io/golden-thread:d3a19518939acbf7741f01e61e9a447635656384
+          image: trackanceaksacr.azurecr.io/golden-thread:b06468caa7fd6067ae95e4dcd32561cb83e7d307
           command: ["uvicorn", "api:app", "--app-dir", "app", "--host", "0.0.0.0", "--port", "8000"]
           ports:
             - containerPort: 8000
