@@ -17,16 +17,18 @@ SUMMARISE = os.environ.get("SUMMARISE") == "1"
 TYPES = ["results", "production update", "agreement", "acquisition or sale", "other"]
 # A filing with no more text than its cover page (e.g. a 6-K filed as scanned images) has nothing to summarise.
 MIN_TEXT = 2000
+# Summaries are kept in the repo, so a rebuilt graph never pays for them again.
+EVENTS = Path(f"data/{SUBJECT}/events.json")
+SUMMARY_FIELDS = ("type", "summary", "quote", "summary_status")
 SAVE = """
 MERGE (c:Company {id: $company}) ON CREATE SET c.name = $name
 MERGE (e:Event {url: $url})
 SET e.date = $date, e.items = $items, e.form = $form
 MERGE (c)-[:FILED]->(e)
 """
-TODO = "MATCH (e:Event {url: $url}) RETURN e.summary_status IS NULL AS todo"
 SUMMARY = """
 MATCH (e:Event {url: $url})
-SET e.summary = $summary, e.quote = $quote, e.type = $type, e.summary_status = $status
+SET e.summary = $summary, e.quote = $quote, e.type = $type, e.summary_status = $summary_status
 """
 PROMPT = """This is an SEC {form} filed by {company}. In JSON only, reply with:
 {{"type": one of {types}, "summary": one plain-English sentence saying what the filing announces, "quote": one sentence copied exactly, word for word, from the text that supports the summary}}
@@ -49,7 +51,7 @@ def filing_text(url):
 def summarise(company, event):
     text = filing_text(event["url"])
     if len(text) < MIN_TEXT:
-        return {"summary": None, "quote": None, "type": None, "status": "no text"}
+        return {"summary": None, "quote": None, "type": None, "summary_status": "no text"}
     from azure.identity import DefaultAzureCredential, get_bearer_token_provider
     from openai import AzureOpenAI
     config = json.loads(Path("app/config.json").read_text())
@@ -69,8 +71,8 @@ def summarise(company, event):
     # Same check as verify.py: a summary only counts if its quote is really in the filing.
     if result.get("summary") and result.get("quote") and normalise(result["quote"]) in normalise(text):
         return {"summary": result["summary"], "quote": result["quote"],
-                "type": result["type"] if result["type"] in TYPES else "other", "status": "passed"}
-    return {"summary": None, "quote": None, "type": None, "status": "failed"}
+                "type": result["type"] if result["type"] in TYPES else "other", "summary_status": "passed"}
+    return {"summary": None, "quote": None, "type": None, "summary_status": "failed"}
 
 
 def recent_8ks(cik):
@@ -92,6 +94,7 @@ driver = GraphDatabase.driver(
     auth=(os.environ["NEO4J_USER"], os.environ["NEO4J_PASSWORD"]),
 )
 saved = 0
+events = json.loads(EVENTS.read_text()) if EVENTS.exists() else {}
 with driver.session() as session:
     for path in sorted(Path(f"data/{SUBJECT}/verified").glob("*.json")):
         name = COMPANIES[path.stem]
@@ -99,8 +102,13 @@ with driver.session() as session:
         for event in islice(recent_8ks(path.stem), 5):
             session.run(SAVE, company=company, name=name, **event)
             saved += 1
-            if SUMMARISE and session.run(TODO, url=event["url"]).single()["todo"]:
+            url = event["url"]
+            if SUMMARISE and url not in events:
                 result = summarise(name, event)
-                session.run(SUMMARY, url=event["url"], **result)
-                print(f"{name} {event['date']} {event['form']}: summary {result['status']}")
+                events[url] = {"company": name, "date": event["date"], "form": event["form"], "items": event["items"], **result}
+                print(f"{name} {event['date']} {event['form']}: summary {result['summary_status']}")
+            if url in events:
+                session.run(SUMMARY, url=url, **{k: events[url][k] for k in SUMMARY_FIELDS})
+if SUMMARISE:
+    EVENTS.write_text(json.dumps(events, indent=2, ensure_ascii=False) + "\n")
 print(f"Saved {saved} events")
