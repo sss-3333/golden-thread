@@ -7,7 +7,8 @@
     "type": "other",
     "summary": "The filing announces Wheaton Precious Metals' declaration of its fourth quarterly cash dividend for 2026, which is an 18% increase from the prior year.",
     "quote": "Wheaton Precious Metals™ Corp. (\"Wheaton\" or the \"Company\") is pleased to announce that its Board of Directors has declared its fourth quarterly cash dividend payment for 2026 of US$0.195 per common share, an 18% increase from the fourth quarterly cash dividend declared in 2025.",
-    "summary_status": "passed"
+    "summary_status": "passed",
+    "quote_source": "https://www.sec.gov/Archives/edgar/data/1323404/000127956926001052/ex991.htm"
   },
   "https://www.sec.gov/Archives/edgar/data/1323404/000119312526450320/d152875d6k.htm": {
     "company": "Wheaton Precious Metals",
@@ -17,7 +18,8 @@
     "type": "results",
     "summary": "Wheaton Precious Metals announces its third quarter 2026 financial results, including record year-to-date production, sales volume, revenue, earnings, and cash flow.",
     "quote": "Wheaton Precious Metals Announces Third Quarter 2026 Results and Record Year-to- Date Production, Sales Volume, Revenue, Earnings and Cash Flow",
-    "summary_status": "passed"
+    "summary_status": "passed",
+    "quote_source": "https://www.sec.gov/Archives/edgar/data/1323404/000119312526450320/d152875dex991.htm"
   },
   "https://www.sec.gov/Archives/edgar/data/1323404/000127956926000958/wheaton6k.htm": {
     "company": "Wheaton Precious Metals",
@@ -27,7 +29,8 @@
     "type": "results",
     "summary": "Wheaton Precious Metals announces it will release its 2026 third quarter results on November 5, 2026.",
     "quote": "Wheaton Precious Metals ™ Corp. will release its 2026 third quarter results on Thursday, November 5, 2026, after market close.",
-    "summary_status": "passed"
+    "summary_status": "passed",
+    "quote_source": "https://www.sec.gov/Archives/edgar/data/1323404/000127956926000958/ex991.htm"
   },
   "https://www.sec.gov/Archives/edgar/data/1323404/000127956926000844/wheaton6k.htm": {
     "company": "Wheaton Precious Metals",
@@ -37,7 +40,8 @@
     "type": "other",
     "summary": "Wheaton Precious Metals announces it will host an Investor Day webcast on September 16, 2026.",
     "quote": "Wheaton Precious Metals™ Corp. (\"Wheaton\" or the \"Company\") is pleased to announce that it will host an Investor Day webcast on Wednesday, September 16, 2026, starting at 9:00am Eastern Time.",
-    "summary_status": "passed"
+    "summary_status": "passed",
+    "quote_source": "https://www.sec.gov/Archives/edgar/data/1323404/000127956926000844/ex991.htm"
   },
   "https://www.sec.gov/Archives/edgar/data/1323404/000127956926000756/wheaton6k.htm": {
     "company": "Wheaton Precious Metals",
@@ -47,7 +51,8 @@
     "type": "other",
     "summary": "Wheaton Precious Metals announces an 18% increase in its third quarterly cash dividend for 2026 to US$0.195 per common share.",
     "quote": "Wheaton Precious Metals™ Corp. (\"Wheaton\" or the \"Company\") is pleased to announce that its Board of Directors has declared its third quarterly cash dividend payment for 2026 of US$0.195 per common share, an 18% increase from the third quarterly cash dividend declared in 2025.",
-    "summary_status": "passed"
+    "summary_status": "passed",
+    "quote_source": "https://www.sec.gov/Archives/edgar/data/1323404/000127956926000756/ex991.htm"
   },
   "https://www.sec.gov/Archives/edgar/data/1786909/000120561326000088/6k_cover.htm": {
     "company": "Sibanye-Stillwater",
@@ -57,7 +62,8 @@
     "type": null,
     "summary": null,
     "quote": null,
-    "summary_status": "no text"
+    "summary_status": "no text",
+    "quote_source": null
   },
   "https://www.sec.gov/Archives/edgar/data/1786909/000120561326000086/6k_cover.htm": {
     "company": "Sibanye-Stillwater",
@@ -67,7 +73,8 @@
     "type": null,
     "summary": null,
     "quote": null,
-    "summary_status": "no text"
+    "summary_status": "no text",
+    "quote_source": null
   },
   "https://www.sec.gov/Archives/edgar/data/1786909/000120561326000085/6k_cover.htm": {
     "company": "Sibanye-Stillwater",
@@ -77,7 +84,8 @@
     "type": null,
     "summary": null,
     "quote": null,
-    "summary_status": "no text"
+    "summary_status": "no text",
+    "quote_source": null
   },
   "https://www.sec.gov/Archives/edgar/data/1786909/000120561326000081/6k_cover.htm": {
     "company": "Sibanye-Stillwater",
@@ -87,7 +95,8 @@
     "type": null,
     "summary": null,
     "quote": null,
-    "summary_status": "no text"
+    "summary_status": "no text",
+    "quote_source": null
   },
   "https://www.sec.gov/Archives/edgar/data/1786909/000162828026070527/q32026coverpage.htm": {
     "company": "Sibanye-Stillwater",
@@ -97,7 +106,8 @@
     "type": "production update",
     "summary": "Sibanye-Stillwater provides an operating update for Q3 2026, reporting improved operating performance in South African operations, a strike-impacted US PGM operation, and progress on key projects with adjusted EBITDA up 9% year-on-year.",
     "quote": "The Group remains on track to meet annual operating guidance with the exception of the US PGM operations following the strike",
-    "summary_status": "passed"
+    "summary_status": "passed",
+    "quote_source": "https://www.sec.gov/Archives/edgar/data/1786909/000162828026070527/form6-kq3.htm"
   },
   "https://www.sec.gov/Archives/edgar/data/1164727/000116472726000041/nem-20261022.htm": {
     "company": "Newmont",
@@ -107,7 +117,8 @@
     "type": "results",
     "summary": "Newmont Corporation announced its third quarter 2026 financial and production results, reporting record adjusted net income and confirming it is on track to meet full-year 2026 production guidance.",
     "quote": "Newmont Corporation (NYSE: NEM, ASX: NEM, PNGX: NEM) (Newmont or the Company) today announced third quarter 2026 results and declared a dividend of $0.26 1 per share.",
-    "summary_status": "passed"
+    "summary_status": "passed",
+    "quote_source": "https://www.sec.gov/Archives/edgar/data/1164727/000116472726000041/newmontq32026earningsrelea.htm"
   },
   "https://www.sec.gov/Archives/edgar/data/1164727/000110465926099237/tm2623668d1_8k.htm": {
     "company": "Newmont",
@@ -117,7 +128,8 @@
     "type": "other",
     "summary": "Newmont Corporation announces the appointment of Peter David Beaven as an independent director effective September 1, 2026.",
     "quote": "The Board of Directors (“the Board”) of Newmont Corporation (the “Company”) has appointed Peter David Beaven to serve as an independent director, effective September 1, 2026.",
-    "summary_status": "passed"
+    "summary_status": "passed",
+    "quote_source": "https://www.sec.gov/Archives/edgar/data/1164727/000110465926099237/tm2623668d1_8k.htm"
   },
   "https://www.sec.gov/Archives/edgar/data/1164727/000110465926095968/tm2623048d1_8k.htm": {
     "company": "Newmont",
@@ -127,7 +139,8 @@
     "type": null,
     "summary": null,
     "quote": null,
-    "summary_status": "failed"
+    "summary_status": "failed",
+    "quote_source": null
   },
   "https://www.sec.gov/Archives/edgar/data/1164727/000116472726000034/nem-20260723.htm": {
     "company": "Newmont",
@@ -137,7 +150,8 @@
     "type": null,
     "summary": null,
     "quote": null,
-    "summary_status": "failed"
+    "summary_status": "failed",
+    "quote_source": null
   },
   "https://www.sec.gov/Archives/edgar/data/1164727/000110465926074137/tm2617970d1_8k.htm": {
     "company": "Newmont",
@@ -147,7 +161,8 @@
     "type": "other",
     "summary": "Newmont announces key executive appointments including new Chief Operating Officer, Chief Technical Officer, and Chief Financial Officer effective July 1, 2026.",
     "quote": "Effective July 1, 2026, Brian Tabolt has been appointed Chief Financial Officer, Mark Rodgers has been appointed Chief Operating Officer, and David Thornton has been appointed Chief Technical Officer.",
-    "summary_status": "passed"
+    "summary_status": "passed",
+    "quote_source": "https://www.sec.gov/Archives/edgar/data/1164727/000110465926074137/tm2617970d1_ex99-1.htm"
   },
   "https://www.sec.gov/Archives/edgar/data/719413/000119312526455667/d104256d8k.htm": {
     "company": "Hecla Mining",
@@ -157,7 +172,8 @@
     "type": "agreement",
     "summary": "Hecla Mining announced it entered into an Equity Distribution Agreement to offer and sell up to 50 million shares of common stock through sales agents.",
     "quote": "On November 10, 2026, the Company entered into an Equity Distribution Agreement (the “Agreement”) with the sales agents party thereto (collectively, the “Agents”).",
-    "summary_status": "passed"
+    "summary_status": "passed",
+    "quote_source": "https://www.sec.gov/Archives/edgar/data/719413/000119312526455667/d104256d8k.htm"
   },
   "https://www.sec.gov/Archives/edgar/data/719413/000119312526445747/hl-20261103.htm": {
     "company": "Hecla Mining",
@@ -167,7 +183,8 @@
     "type": "results",
     "summary": "Hecla Mining announces its third quarter 2026 operating and financial results, including record free cash flow and increased revenue.",
     "quote": "Hecla Mining Company ( NYSE:HL ) (\"Hecla\", or the \"Company\") today announced third quarter 2026 financial and operating results.",
-    "summary_status": "passed"
+    "summary_status": "passed",
+    "quote_source": "https://www.sec.gov/Archives/edgar/data/719413/000119312526445747/hl-ex99_1.htm"
   },
   "https://www.sec.gov/Archives/edgar/data/719413/000143774926030743/hl20260917_8k.htm": {
     "company": "Hecla Mining",
@@ -177,7 +194,8 @@
     "type": "agreement",
     "summary": "Hecla Mining Company entered into a $500 million senior secured revolving credit facility Credit Agreement with various lenders and Bank of America as administrative agent.",
     "quote": "On September 16, 2026, Hecla Mining Company (“we,” “our,” “us,” or the “Company”) entered into a Credit Agreement (the “Credit Agreement”) with Hecla Limited, Hecla Alaska LLC, Hecla Greens Creek Mining Company and Hecla Juneau Mining Company, as borrowers, certain subsidiaries of the Company as guarantors, the various financial institutions and other persons from time to time party thereto as lenders (the “Lenders”), and Bank of America, N.A., as administrative agent swingline lender and L/C issuer.",
-    "summary_status": "passed"
+    "summary_status": "passed",
+    "quote_source": "https://www.sec.gov/Archives/edgar/data/719413/000143774926030743/hl20260917_8k.htm"
   },
   "https://www.sec.gov/Archives/edgar/data/719413/000119312526374615/hl-20260828.htm": {
     "company": "Hecla Mining",
@@ -187,7 +205,8 @@
     "type": "acquisition or sale",
     "summary": "Hecla Mining announces the completion of the sale of its Casa Berardi mine subsidiary to Orezone Gold Corporation, reflecting a strategic shift and recasting Casa Berardi as a discontinued operation.",
     "quote": "On March 25, 2026, we completed the previously announced sale of our wholly-owned subsidiary Hecla Quebec Inc. (\"Hecla Quebec\"), which owned the Casa Berardi mine in Quebec, Canada, to Orezone Gold Corporation for total undiscounted consideration of up to $602.2 million.",
-    "summary_status": "passed"
+    "summary_status": "passed",
+    "quote_source": "https://www.sec.gov/Archives/edgar/data/719413/000119312526374615/hl-20260828.htm"
   },
   "https://www.sec.gov/Archives/edgar/data/719413/000119312526333077/hl-20260804.htm": {
     "company": "Hecla Mining",
@@ -197,7 +216,8 @@
     "type": "results",
     "summary": "Hecla Mining announced its second quarter 2026 operating and financial results, including record silver production at Lucky Friday and the strongest balance sheet in the company's history.",
     "quote": "Hecla Mining Company ( NYSE:HL ) (\"Hecla\", or the \"Company\") today announced second quarter 2026 financial and operating results.",
-    "summary_status": "passed"
+    "summary_status": "passed",
+    "quote_source": "https://www.sec.gov/Archives/edgar/data/719413/000119312526333077/hl-ex99_1.htm"
   },
   "https://www.sec.gov/Archives/edgar/data/1172724/000162828026076596/sens2december2026.htm": {
     "company": "Gold Fields",
@@ -207,7 +227,8 @@
     "type": "acquisition or sale",
     "summary": "Gold Fields announces an improved non-binding, indicative and conditional proposal to acquire Northern Star Resources Ltd.",
     "quote": "Gold Fields confirms that on 2 December 2026 it submitted a revised non-binding, indicative and conditional proposal to the Northern Star Board (Improved Proposal).",
-    "summary_status": "passed"
+    "summary_status": "passed",
+    "quote_source": "https://www.sec.gov/Archives/edgar/data/1172724/000162828026076596/improvedoffersens-02dec2.htm"
   },
   "https://www.sec.gov/Archives/edgar/data/1172724/000162828026070691/sens5november2026.htm": {
     "company": "Gold Fields",
@@ -217,7 +238,8 @@
     "type": "production update",
     "summary": "Gold Fields announces its operational update for Q3 2026, reporting steady gold-equivalent production of 605koz in line with plan and providing detailed production, cost, and capital expenditure data for its mines.",
     "quote": "The Group delivered another safe quarter, with attributable gold-equivalent production of 605koz in Q3 2026, in line with plan.",
-    "summary_status": "passed"
+    "summary_status": "passed",
+    "quote_source": "https://www.sec.gov/Archives/edgar/data/1172724/000162828026070691/q32026operationalresults.htm"
   },
   "https://www.sec.gov/Archives/edgar/data/1172724/000162828026068654/sens2november2026.htm": {
     "company": "Gold Fields",
@@ -227,7 +249,8 @@
     "type": "agreement",
     "summary": "Gold Fields announces that it has secured the environmental approval for the Windfall Project, enabling it to proceed to construction and full project development.",
     "quote": "The Certificate of Authorisation, which was issued by Québec's Ministry of the Environment, the Fight Against Climate Change, Biodiversity Protection, Wildlife and Parks on 30 October 2026, is the principal environmental authorisation confirming that Windfall has completed the environmental and social impact assessment and review process applicable to the Project under Chapter II of Québec's Environment Quality Act.",
-    "summary_status": "passed"
+    "summary_status": "passed",
+    "quote_source": "https://www.sec.gov/Archives/edgar/data/1172724/000162828026068654/sensglobalca01november20.htm"
   },
   "https://www.sec.gov/Archives/edgar/data/1172724/000162828026063642/sens28september2026.htm": {
     "company": "Gold Fields",
@@ -237,7 +260,8 @@
     "type": "acquisition or sale",
     "summary": "Gold Fields announces that it submitted a non-binding, indicative proposal to acquire 100% of Northern Star's ordinary shares by way of a scheme of arrangement, although Northern Star's board has declined to engage further at this time.",
     "quote": "Gold Fields confirms that following a number of discussions over the last six months with Northern Star, with limited engagement, it confidentially submitted a non-binding, indicative and conditional proposal to the Northern Star Board on 13 September 2026 to acquire 100% of the ordinary shares in Northern Star by way of a scheme of arrangement (the Proposed Transaction).",
-    "summary_status": "passed"
+    "summary_status": "passed",
+    "quote_source": "https://www.sec.gov/Archives/edgar/data/1172724/000162828026063642/finalgoldfieldsproposalf.htm"
   },
   "https://www.sec.gov/Archives/edgar/data/1172724/000162828026058981/a26august20266-k.htm": {
     "company": "Gold Fields",
@@ -247,6 +271,7 @@
     "type": "results",
     "summary": "Gold Fields announces strong interim financial results for the six months ended 30 June 2026, including an 81% increase in profit attributable to owners and a 132% increase in the interim dividend.",
     "quote": "Gold Fields Limited (NYSE & JSE: GFI) today announces profit attributable to owners of the parent of US$1,854.6 million, or US$2.07 per share, for the six months ended 30 June 2026. This represents an increase of 81% compared to US$1,026.7 million (US$1.15 per share) for the six months ended 30 June 2025.",
-    "summary_status": "passed"
+    "summary_status": "passed",
+    "quote_source": "https://www.sec.gov/Archives/edgar/data/1172724/000162828026058981/goldfieldsh12026sensanno.htm"
   }
 }

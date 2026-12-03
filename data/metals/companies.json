@@ -1,7 +1,40 @@
 {
-  "1786909": "Sibanye-Stillwater",
-  "1172724": "Gold Fields",
-  "1164727": "Newmont",
-  "1323404": "Wheaton Precious Metals",
-  "719413": "Hecla Mining"
+  "1786909": {
+    "name": "Sibanye-Stillwater",
+    "metals": [
+      "platinum",
+      "palladium",
+      "gold"
+    ]
+  },
+  "1172724": {
+    "name": "Gold Fields",
+    "metals": [
+      "gold"
+    ]
+  },
+  "1164727": {
+    "name": "Newmont",
+    "metals": [
+      "gold",
+      "silver",
+      "copper"
+    ]
+  },
+  "1323404": {
+    "name": "Wheaton Precious Metals",
+    "metals": [
+      "gold",
+      "silver",
+      "platinum",
+      "palladium"
+    ]
+  },
+  "719413": {
+    "name": "Hecla Mining",
+    "metals": [
+      "silver",
+      "gold"
+    ]
+  }
 }

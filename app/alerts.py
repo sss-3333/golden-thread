@@ -19,16 +19,16 @@ TYPES = ["results", "production update", "agreement", "acquisition or sale", "ot
 MIN_TEXT = 2000
 # Summaries are kept in the repo, so a rebuilt graph never pays for them again.
 EVENTS = Path(f"data/{SUBJECT}/events.json")
-SUMMARY_FIELDS = ("type", "summary", "quote", "summary_status")
+SUMMARY_FIELDS = ("type", "summary", "quote", "summary_status", "quote_source")
 SAVE = """
 MERGE (c:Company {id: $company}) ON CREATE SET c.name = $name
 MERGE (e:Event {url: $url})
-SET e.date = $date, e.items = $items, e.form = $form
+SET e.date = $date, e.items = $items, e.form = $form, e.subject = $subject
 MERGE (c)-[:FILED]->(e)
 """
 SUMMARY = """
 MATCH (e:Event {url: $url})
-SET e.summary = $summary, e.quote = $quote, e.type = $type, e.summary_status = $summary_status
+SET e.summary = $summary, e.quote = $quote, e.type = $type, e.summary_status = $summary_status, e.quote_source = $quote_source
 """
 PROMPT = """This is an SEC {form} filed by {company}. In JSON only, reply with:
 {{"type": one of {types}, "summary": one plain-English sentence saying what the filing announces, "quote": one sentence copied exactly, word for word, from the text that supports the summary}}
@@ -37,21 +37,28 @@ Text:
 {text}"""
 
 
-def filing_text(url):
+def filing_documents(url):
     # The substance of an 8-K or 6-K is usually in its exhibit 99.1/99.2 press release, not the cover document.
-    parts = []
+    documents = {}
     for doc in [url, *exhibits(url)]:
         soup = BeautifulSoup(requests.get(doc, headers=HEADERS).text, "html.parser")
         for hidden in soup.find_all("ix:header"):
             hidden.decompose()
-        parts.append(" ".join(soup.get_text(" ").split()))
-    return "\n\n".join(parts)
+        documents[doc] = " ".join(soup.get_text(" ").split())
+    return documents
+
+
+def quote_source(documents, quote):
+    # The document that holds the quote, so the site can link to the exact line.
+    return next((doc for doc, text in documents.items() if normalise(quote) in normalise(text)), None)
 
 
 def summarise(company, event):
-    text = filing_text(event["url"])
+    documents = filing_documents(event["url"])
+    text = "\n\n".join(documents.values())
+    none = {"summary": None, "quote": None, "type": None, "quote_source": None}
     if len(text) < MIN_TEXT:
-        return {"summary": None, "quote": None, "type": None, "summary_status": "no text"}
+        return {**none, "summary_status": "no text"}
     from azure.identity import DefaultAzureCredential, get_bearer_token_provider
     from openai import AzureOpenAI
     config = json.loads(Path("app/config.json").read_text())
@@ -69,10 +76,11 @@ def summarise(company, event):
     except ValueError:
         result = {}
     # Same check as verify.py: a summary only counts if its quote is really in the filing.
-    if result.get("summary") and result.get("quote") and normalise(result["quote"]) in normalise(text):
-        return {"summary": result["summary"], "quote": result["quote"],
+    source = quote_source(documents, result["quote"]) if result.get("summary") and result.get("quote") else None
+    if source:
+        return {"summary": result["summary"], "quote": result["quote"], "quote_source": source,
                 "type": result["type"] if result["type"] in TYPES else "other", "summary_status": "passed"}
-    return {"summary": None, "quote": None, "type": None, "summary_status": "failed"}
+    return {**none, "summary_status": "failed"}
 
 
 def recent_8ks(cik):
@@ -98,9 +106,10 @@ events = json.loads(EVENTS.read_text()) if EVENTS.exists() else {}
 with driver.session() as session:
     for path in sorted(Path(f"data/{SUBJECT}/verified").glob("*.json")):
         name = COMPANIES[path.stem]
+        name = name if isinstance(name, str) else name["name"]
         company = key({"counterparty": name, "relationship": ""})[0]
         for event in islice(recent_8ks(path.stem), 5):
-            session.run(SAVE, company=company, name=name, **event)
+            session.run(SAVE, company=company, name=name, subject=SUBJECT, **event)
             saved += 1
             url = event["url"]
             if SUMMARISE and url not in events:
@@ -108,7 +117,7 @@ with driver.session() as session:
                 events[url] = {"company": name, "date": event["date"], "form": event["form"], "items": event["items"], **result}
                 print(f"{name} {event['date']} {event['form']}: summary {result['summary_status']}")
             if url in events:
-                session.run(SUMMARY, url=url, **{k: events[url][k] for k in SUMMARY_FIELDS})
+                session.run(SUMMARY, url=url, **{k: events[url].get(k) for k in SUMMARY_FIELDS})
 if SUMMARISE:
     EVENTS.write_text(json.dumps(events, indent=2, ensure_ascii=False) + "\n")
 print(f"Saved {saved} events")

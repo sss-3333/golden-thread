@@ -78,4 +78,5 @@ if __name__ == "__main__":
         save(sys.argv[1], sys.argv[2])
     else:
         for cik, company in json.loads(Path(f"data/{SUBJECT}/companies.json").read_text()).items():
+            company = company if isinstance(company, str) else company["name"]
             save(cik, company)
