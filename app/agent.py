@@ -2,17 +2,18 @@ import json, os, re, sys
 from pathlib import Path
 from neo4j import GraphDatabase
 from parallel import Parallel
-from score import key
+from score import SUBJECT, key
 
 web = Parallel(api_key=os.environ["PARALLEL_API_KEY"])
 db = GraphDatabase.driver(os.environ["NEO4J_URI"], auth=(os.environ["NEO4J_USER"], os.environ["NEO4J_PASSWORD"]))
 
 HOPS = 3                    # how far to follow the chain
 PER_HOP = 10                # max companies researched per hop, to cap cost
-CACHE = Path("data/agent")  # saved research, one file per company
+CACHE = Path(f"data/{SUBJECT}/agent")  # saved research, one file per company
 CACHE.mkdir(parents=True, exist_ok=True)
 
-TASK = ("Find the named suppliers and customers of {} in the semiconductor supply chain. "
+CHAIN = {"semis": "semiconductor", "metals": "precious metals"}[SUBJECT]
+TASK = ("Find the named suppliers and customers of {} in the " + CHAIN + " supply chain. "
         "Only include direct supply of products, components, materials or manufacturing services.")
 
 NAME = "The company's most common short name, without legal endings like Inc, Ltd, AG or GmbH, and without extra descriptions in brackets."

@@ -24,9 +24,6 @@ Rules for your answer:
 - Record each counterparty once per relationship type.
 
 Reply with ONLY a JSON array, no other text, in this format:
-[{"counterparty": "...", "relationship": "customer or supplier", "quote": "..."}]
-
-Reply with ONLY a JSON array, no other text, in this format:
 [{"company": "{company}", "counterparty": "...", "relationship": "customer or supplier", "quote": "..."}]
 
 Text:

@@ -1,0 +1,44 @@
+You are extracting supply-chain relationships from a mining or precious metals company's annual report (10-K, 20-F or 40-F).
+
+The filing company is: {company}
+
+Return every relationship where a NAMED company is a customer or supplier of the filing company.
+
+Customer: a named company that the filing company's metal, doré or concentrate goes to. This includes refiners, smelters and toll processors that refine or process it, and companies that buy it, including under a stream or offtake agreement.
+
+Supplier: a named company that delivers metal, doré or concentrate to the filing company, for example a mine delivering under a stream the filing company holds.
+
+Do NOT include:
+- competitors
+- partners with no buying or selling relationship
+- companies mentioned only in passing
+- unnamed companies such as "Customer A", "a Japanese refinery" or "third-party smelters"; skip any counterparty the filing does not name
+- possible future relationships
+- the filing company's own subsidiaries
+- joint-venture partners in the same mine, unless one sells to the other
+- government bodies and regulators
+- royalty holders, since they receive a share of revenue, not metal
+- suppliers of equipment, energy, reagents, contract mining or other services
+
+Rules for your answer:
+- "counterparty" is the OTHER company, never {company} itself.
+- "relationship" is what the counterparty is TO {company}: "customer" if {company}'s metal, doré or concentrate goes to it, "supplier" if it delivers metal, doré or concentrate to {company}.
+- Refiners, smelters and toll processors are always customers, never suppliers.
+- If the filing names the subsidiary that runs a mine, use the parent company's name.
+- If the filing names a wholly-owned subsidiary of the other company, use the parent company's trading name, not the subsidiary's.
+- Include every company that delivered or received metal during the year the filing covers, including one that sold its mine or interest partway through the year, and the company that took over from it. Exclude companies whose involvement ended before that year, such as earlier owners, earlier stream holders and ended offtakes.
+- Only include a stream or purchase agreement if the filing says metal was delivered, sold or produced under it during the year covered.
+- If {company} sells on metal it bought from another company, the buyer is a customer.
+- When a table lists customers by share of revenue, every company with a value in that table for the year the filing covers is a customer.
+- Use the shortest common company name, with no "Inc", "Corp" or "Ltd".
+- If the filing says a counterparty was acquired by, merged into or renamed to another company, name the company it is now.
+- "quote" must be ONE sentence copied EXACTLY, word for word, from the text below. Do not shorten, paraphrase or combine sentences.
+- If a customer is named only in a table of customers, the quote is the whole paragraph that holds the table (the sentence introducing it, followed by its rows), copied exactly.
+- Record each counterparty once per relationship type.
+- A company the filing company partly owns but doesn't control (less than 50%) counts as a normal counterparty, not a subsidiary.
+
+Reply with ONLY a JSON array, no other text, in this format:
+[{"company": "{company}", "counterparty": "...", "relationship": "customer or supplier", "quote": "..."}]
+
+Text:
+{text}

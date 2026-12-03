@@ -1,7 +1,10 @@
 import json
+import os
 import re
 import sys
 from pathlib import Path
+
+SUBJECT = os.environ.get("SUBJECT", "semis")
 
 ABBREV = re.compile(r"\b(Inc|Ltd|Co|Corp|Cos|No|vs|St)\.$")
 SUFFIX = re.compile(r"\b(Inc|Corp|Corporation|Ltd|Limited|Co|Company|LLC|plc|N\.V|S\.A|AG|GmbH)\b\.?")
@@ -29,8 +32,8 @@ def mentions_company(s):
 
 
 def main(filing_id, company):
-    text = Path(f"data/filings/{filing_id}.txt").read_text()
-    out = Path(f"golden/{filing_id}.json")
+    text = Path(f"data/{SUBJECT}/filings/{filing_id}.txt").read_text()
+    out = Path(f"golden/{SUBJECT}/{filing_id}.json")
     records = json.loads(out.read_text()) if out.exists() else []
     done = {r["quote"] for r in records}
     paragraphs = text.split("\n\n")[1:]
