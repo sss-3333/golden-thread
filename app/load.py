@@ -1,6 +1,10 @@
 import json
 import os
+import re
+from functools import cache
 from pathlib import Path
+
+import requests
 
 from neo4j import GraphDatabase
 
@@ -9,9 +13,32 @@ from score import SUBJECT, key
 QUERY = """
 MERGE (s:Company {id: $supplier_id}) ON CREATE SET s.name = $supplier
 MERGE (b:Company {id: $buyer_id}) ON CREATE SET b.name = $buyer
-MERGE (s)-[r:SUPPLIES]->(b)
-SET r.quote = $quote, r.source = $source, r.reported_by = $reported_by
+MERGE (s)-[r:SUPPLIES {subject: $subject}]->(b)
+SET r.quote = $quote, r.source = $source, r.reported_by = $reported_by, r.form = $form,
+    r.metals_mentioned = $metals_mentioned
 """
+# Relationships loaded before subjects existed are semis; label them so the subject-aware MERGE doesn't duplicate them.
+BACKFILL = "MATCH ()-[r:SUPPLIES]->() WHERE r.subject IS NULL SET r.subject = 'semis'"
+METALS = re.compile(r"\b(gold|silver|platinum|palladium|rhodium|pgms?|cobalt|copper|zinc|nickel|dor[ée])\b", re.I)
+ALIASES = {"pgm": ["platinum", "palladium"], "pgms": ["platinum", "palladium"], "doré": ["gold"], "dore": ["gold"]}
+
+
+def metals_mentioned(quote):
+    found = set()
+    for m in METALS.findall(quote):
+        found.update(ALIASES.get(m.lower(), [m.lower()]))
+    return sorted(found)
+
+
+@cache
+def form(source):
+    # The form type is in the filing's index headers, in the same accession folder as the document.
+    folder = source.rsplit("/", 1)[0]
+    accession = folder.rsplit("/", 1)[1]
+    dashed = f"{accession[:10]}-{accession[10:12]}-{accession[12:]}"
+    headers = requests.get(f"{folder}/{dashed}-index-headers.html",
+                           headers={"User-Agent": os.environ["SEC_USER_AGENT"]}).text
+    return re.search(r"CONFORMED SUBMISSION TYPE:\s*(\S+)", headers).group(1)
 
 
 def company_id(name):
@@ -29,6 +56,8 @@ if __name__ == "__main__":
     )
     count = 0
     with driver.session() as session:
+        if SUBJECT == "semis":
+            session.run(BACKFILL)
         for path in sorted(Path(f"data/{SUBJECT}/verified").glob("*.json")):
             source = source_url(path.stem)
             for r in json.loads(path.read_text()):
@@ -41,6 +70,8 @@ if __name__ == "__main__":
                     supplier=supplier, supplier_id=company_id(supplier),
                     buyer=buyer, buyer_id=company_id(buyer),
                     quote=r["quote"], source=source, reported_by=r["company"],
+                    subject=SUBJECT, form=form(source),
+                    metals_mentioned=metals_mentioned(r["quote"]) if SUBJECT == "metals" else None,
                 )
                 count += 1
     driver.close()
