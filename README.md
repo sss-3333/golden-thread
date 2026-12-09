@@ -1,6 +1,6 @@
 # Golden Thread
 
-I use AI to read semiconductor companies' filings from the SEC and pull out who supplies whom, plus the news they file. Every answer has to quote the filing it came from. Every change is scored against an answer key before it goes live.
+A supply-chain knowledge graph built from company filings by an AI whose answers are checked, scored and gated.
 
 ## The question
 
@@ -8,37 +8,31 @@ I use AI to read semiconductor companies' filings from the SEC and pull out who 
 
 AI can be confidently wrong, and a missed detail in financial documents can put investors at risk. So every prompt, model or code change is checked by an automated [quality gate](.github/workflows/quality-gate.yml) that answers one question: *is this AI at least as accurate as the last approved version?* Every run is recorded in [GitHub Actions](https://github.com/sss-3333/golden-thread/actions/workflows/quality-gate.yml).
 
-## The subject: semiconductors
-
-| | |
-|---|---|
-| **Companies** | NVIDIA, Qualcomm, Qorvo, Skyworks, Cirrus Logic ([list](data/semis/companies.json)) |
-| **Filings read** | 10-K annual reports, plus 8-K news filings |
-| **Prompt** | [semis.txt](app/prompts/semis.txt) |
-| **What the site shows** | A [search page](https://golden-thread.labs.trackance.co.uk): a company's suppliers and customers, each with its quote and a link to the filing, and recent 8-K events that could affect it |
-
-The `SUBJECT` setting (default `semis`) picks the filings, prompt, company list and answer key, so another subject can be added later without changing the pipeline.
-
 ## How it works
+
+Any prompt, model or code change goes through the pull request checks first. The AI reader [extracts](app/extract.py) relationships using [this prompt](app/prompts/semis.txt), and [verify.py](app/verify.py) rejects any quote not found in the filing. [score.py](app/score.py) scores the rest against the golden dataset, and [gate.py](app/gate.py) blocks the change if the median precision or recall of 3 runs falls more than 5 points below the [baseline](results/semis/baseline.json). Once merged, the same pipeline runs [weekly on AKS](gitops/pipeline.yaml) and [loads](app/load.py) the verified relationships into Neo4j.
 
 ```mermaid
 flowchart LR
-    A[SEC EDGAR<br/>filings] -->|fetch.py| B[Customer and supplier<br/>paragraphs]
-    B -->|extract.py<br/>Azure OpenAI| C[Relationships<br/>with quotes]
-    C -->|verify.py| D{Quote in<br/>the filing?}
-    D -->|no| X[Rejected]
-    D -->|yes| E[score.py<br/>against the answer key]
-    E -->|gate.py| G{Gate}
-    G --> N[(Neo4j graph<br/>and site)]
-    G --> F[Public<br/>JSON feed]
+    subgraph PR[On every pull request]
+        P[Prompt, model<br/>or code change] --> C1[AI reader<br/>on golden filings]
+        C1 -->|verify.py| D1{Quote in<br/>filing?}
+        D1 -->|no| X1[Rejected]
+        D1 -->|yes| F{Score holds?}
+        G[Golden dataset<br/>hand-checked] -->|score.py, gate.py| F
+        F -->|drops| Y[Change blocked]
+        F -->|holds| Z[Merged to main]
+    end
+    subgraph AKS[Weekly on AKS]
+        A[SEC EDGAR<br/>10-K filings] -->|fetch.py| B[Customer and supplier<br/>paragraphs]
+        B -->|extract.py<br/>Azure OpenAI| C2[AI reader<br/>relationships + quotes]
+        C2 -->|verify.py| D2{Quote in<br/>filing?}
+        D2 -->|no| X2[Rejected]
+        D2 -->|yes| N[(Neo4j<br/>knowledge graph)]
+        N -->|api.py| S[Search page<br/>with sources]
+    end
+    Z -->|build, scan,<br/>deploy| C2
 ```
-
-- [fetch.py](app/fetch.py) downloads each company's latest annual report from SEC EDGAR and keeps the paragraphs that mention customers or suppliers.
-- [extract.py](app/extract.py) asks Azure OpenAI (`gpt-4.1-mini`, temperature 0) for relationships, each with a quote.
-- [verify.py](app/verify.py) rejects any answer whose quote isn't in the filing, or that is missing a field.
-- [score.py](app/score.py) compares the rest with the answer key, and [gate.py](app/gate.py) decides whether the change can merge.
-- [load.py](app/load.py) loads the graph. A [weekly CronJob](gitops/pipeline.yaml) on AKS reruns the pipeline, and a [refill Job](gitops/refill.yaml) reloads the graph from Git after every deploy.
-- [alerts.py](app/alerts.py) runs [every hour](gitops/alerts.yaml). It finds new 8-K filings and asks the AI for a one-line summary and the sentence it's based on. A summary is kept only if that sentence is in the filing or its press-release exhibits.
 
 ### Knowledge graph
 
@@ -47,36 +41,19 @@ flowchart LR
   <img src="results/graph-2.png" alt="Knowledge graph: Skyworks and its customers" width="49%">
 </p>
 
-The site's source of truth is a map of which companies supply which. Every link has been checked against the exact sentence and filing it came from.
+The site's source of truth: a map of which companies supply which, built by AI from SEC annual reports, where every link has been checked against the exact sentence and filing it came from.
 
 ![Search page](results/search.png)
 
-## How it's checked
+## Golden dataset
 
-### The gate
+The AI can't reliably grade its own work, so the answer key comes from a person. I labelled 5 filings by hand, before looking at the AI's output, following written [rules](golden/semis/RULES.md) and using a small [review tool](app/review.py). Here's an [example](golden/semis/1045810.json). In production this would be done by domain experts, on more filings.
 
-```mermaid
-flowchart TD
-    R[Extraction runs 3 times<br/>on the answer-key filings] --> M[Median precision<br/>and median recall]
-    M --> Q{Each within 5 points<br/>of the baseline?}
-    Q -->|no| F[Fail: the PR can't merge]
-    Q -->|yes| P[Pass]
-    P --> T{Baseline precision<br/>at least 90%?}
-    T -->|yes| AI[AI output published]
-    T -->|no| K[Answer key shown instead]
-```
+## Findings
 
-The gate runs on every pull request. It only runs extraction when a PR changes a prompt, the extract, verify, score or gate code, an answer key or a baseline. It also runs every Monday. The [90% publish rule](app/config.json) decides what the graph and the feed show: if the baseline precision falls below 90%, the site and the feed show the answer key instead of the AI's output.
-
-| Precision | Recall | Result |
-|:---:|:---:|---|
-| **100%** | **97%** (64 of 66) | Published: the site shows the AI's output ([baseline](results/semis/baseline.json)) |
-
-### Why the gate uses the median of 3 runs
-
-At first the gate ran extraction once and failed on any drop below the baseline. Then, on [PR #43](https://github.com/sss-3333/golden-thread/pull/43), the semis prompt hadn't changed, but one run scored 82% recall instead of 97%. The model had left the counterparty out of all 10 of Qualcomm's rows, so `verify.py` rejected them. One bad run would have blocked an unrelated change. So the gate now runs extraction 3 times and compares the median with the baseline, with a 5-point margin. On that PR, the runs were 82%, 97% and 97%, and the median was 97%.
-
-### Findings
+| Precision | Recall | Duplicates |
+|:---:|:---:|:---:|
+| **100%** | **97%** (64 of 66) | **1** |
 
 - **[Key findings](results/EXPERIMENTS.md#key-findings):** the AI was confidently wrong, so it couldn't be relied on to flag its own mistakes
 - **[Prompt comparison](results/EXPERIMENTS.md#prompt-comparison):** a deliberately vague prompt dropped recall to 30%, and the gate [blocked the PR](https://github.com/sss-3333/golden-thread/pull/2/checks)
@@ -84,41 +61,15 @@ At first the gate ran extraction once and failed on any drop below the baseline.
 
 ![Gate blocked the PR](results/gate-blocked-pr.png)
 
-## The answer key
+### The gate
 
-The AI can't reliably grade its own work, so the answer key is 5 filings that a person has checked. I labelled them by hand (66 relationships), before looking at the AI's output, following [golden/semis/RULES.md](golden/semis/RULES.md) and using a small [review tool](app/review.py). [Example](golden/semis/1045810.json).
+The gate runs extraction 3 times and compares the median precision and recall with the baseline, with a 5-point margin. One run can be unlucky: on one pull request the prompt hadn't changed, but one run scored 82% recall instead of 97%. The model had left the counterparty out of all 10 of Qualcomm's rows, so `verify.py` rejected them. The runs were 82%, 97% and 97%, and the median was 97%.
 
-In production, domain experts would label more filings.
+The AI's output is only published if the baseline precision is at least [90%](app/config.json). Below that, the graph and the feed show the hand-labelled answer key instead.
 
 ## The feed
 
-Other sites can use the data without touching the database. After each merge to main, [export.py](app/export.py) builds a JSON file from the repo, and the [build workflow](.github/workflows/build.yml) uploads it to Azure Blob Storage. Only main can write to it: the upload uses its own identity, which trusts only the main branch ([feed.tf](infra/feed.tf)). Anyone can read it.
-
-```mermaid
-flowchart LR
-    R[Repo files<br/>verified output, answer key,<br/>events.json] -->|export.py<br/>on merge to main| B[(Blob Storage<br/>written only from main)]
-    R -->|refill Job<br/>after each deploy| N[(Neo4j)]
-    N --> S[My site]
-    B --> D[Other sites]
-```
-
-- **URL:** `https://goldenthreadfeed.blob.core.windows.net/feed/v1/semis/latest.json`. Each upload also keeps a dated copy, `{YYYY-MM-DD}.json`.
-- **Format (v1):** `schema_version`, `generated_at`, `subject`, and two lists:
-  - `relationships`: `from`, `to`, `reported_by`, `quote`, `link`, `form`, and `evidence`. `evidence` is `ai, gated` for published AI output or `answer key`.
-  - `events`: `company`, `date`, `form`, `type`, `summary`, `quote` and `link`, read from `data/semis/events.json`. Only summaries that passed the quote check are included. The list is empty today: the alerts job writes its summaries to Neo4j, and none are saved in the repo yet.
-- **Versioning:** a breaking change would go to `v2/`, so existing readers keep working.
-
-Readers should cache the feed and keep their last good copy, in case it can't be reached.
-
-## Sources and next steps
-
-I used SEC EDGAR because it's free and consistent. It covers every company that files 10-Ks and 8-Ks with the SEC.
-
-The steps after fetching don't depend on the source. Any document that names companies can go through the same extract, quote-check, score and gate steps. Possible sources:
-- Form SD conflict-minerals filings;
-- paid supply-chain data.
-
-A new subject needs three things: a prompt, a company list and an answer key with its rules. The pipeline, gate, graph and feed stay the same.
+Other sites can read the published relationships without touching the database: `https://goldenthreadfeed.blob.core.windows.net/feed/v1/semis/latest.json`, with a dated copy for each upload. After each merge to main, [export.py](app/export.py) builds it from the repo and the [build workflow](.github/workflows/build.yml) uploads it to Azure Blob Storage. Only main can write to it: the upload uses its own identity, which trusts only the main branch ([feed.tf](infra/feed.tf)). Anyone can read it.
 
 ## Platform
 AI Output Measured ✅ ➡️ Ensure it could run on secure, consistent and repeatable infra. 
@@ -168,14 +119,13 @@ The site lives at [golden-thread.labs.trackance.co.uk](https://golden-thread.lab
 
 ## Bringing it live
 
-To keep costs down, I destroy the platform between sessions. The platform's [Terraform Apply](https://github.com/sss-3333/trackance-aks/actions) recreates the infrastructure, Argo CD restores the applications from Git, and Golden Thread then fills its own graph: a [refill Job](gitops/refill.yaml) loads the semis relationships and recent 8-K events after each sync, with no model calls, and the secrets come from [Key Vault](infra/keyvault.tf) through the CSI driver.
+To keep costs down, I destroy the platform between sessions. Bringing it back is the platform's [Terraform Apply](https://github.com/sss-3333/trackance-aks/actions), Terraform recreates the infrastructure, and Argo CD restores the applications from Git.
 
-What's still manual:
-- **Point the identities at the new cluster:** run [infra/sync-issuer.sh](infra/sync-issuer.sh). The cluster's OIDC issuer changes on every rebuild; the script writes it to `infra/terraform.tfvars` and updates only the federated credentials.
-- **Restore the Web investigator links:** replay the saved research with Parallel's API (step 3 below), which needs an API key and costs a little.
-- **Bump the API image:** `gitops/api.yaml` pins an image by commit, so a new API version needs a one-line PR. The Jobs and CronJobs run the latest `main` image.
+Golden Thread then mostly brings itself back:
+- the secrets come from [Key Vault](infra/keyvault.tf) through the CSI driver
+- a [refill Job](gitops/refill.yaml) fills the graph and the events after each Argo CD sync, with no AI calls
 
-Possible hardening: turn off shared keys on the feed storage account (`shared_access_key_enabled = false`, with `storage_use_azuread = true` in the provider), since uploads already use Entra ID.
+What's still manual: pointing the identities at the new cluster, whose OIDC issuer changes on every rebuild. [infra/sync-issuer.sh](infra/sync-issuer.sh) does it, and the new issuer is then committed. The steps are [below](#bringing-the-platform-back-up).
 
 ## Cost
 
@@ -196,7 +146,7 @@ Possible hardening: turn off shared keys on the feed storage account (`shared_ac
 |---|---|---|
 | **Reusing an existing AKS platform** | Golden Thread brings only its own pieces: a namespace, its Kubernetes files, an identity and one ArgoCD entry. DNS and HTTPS come from the platform automatically, under its subdomain. In most organisations a shared platform runs many apps like this | I destroy the platform between sessions to save cost, so one apply brings every app back up, including Trackance. A shared cluster in production would also need per-team guardrails: resource quotas, network policies and a separate ArgoCD project |
 | **A single node** | Once requests matched real usage, one Standard_B2s_v2 runs everything: in December it ran at about 14% CPU, with requests taking about 80% of its memory. Dropping the second node removes a VM and its disk, the two biggest items on the bill | A single point of failure: if the node fails, every app, ArgoCD and the monitoring are down until AKS replaces it. Memory is also tight, so a new app would need a second node. In production I'd run at least 2 nodes across availability zones |
-| **Quality gate on every PR** | Any change to extraction runs 3 times, and it can't merge if the median precision or recall falls more than 5 points below the baseline. The baseline only moves through a reviewed PR | Each such PR costs a few pence in AI calls. The margin absorbs run-to-run variation, but it also lets a small real drop through |
+| **Quality gate on every PR** | Any change to extraction runs 3 times, and it can't merge if the median precision or recall falls more than 5 points below the baseline. The AI's output is only published if the baseline precision is at least 90%. The baseline only moves through a reviewed PR | Each such PR costs a few pence in AI calls. The margin absorbs run-to-run variation, but it also lets a small real drop through |
 | **Monitoring from the platform** | Golden Thread gets Prometheus and Grafana from the platform with no setup: pod CPU, memory, restarts and job status are collected automatically | Alertmanager is off on the platform, so alerts show in Grafana but aren't sent anywhere yet |
 | **Shared platform layers, reused by every app** | The platform is built once, in layers: Terraform for the cluster, registry and identities, and ArgoCD for the shared add-ons (cert-manager for HTTPS, ExternalDNS for DNS, ingress, Prometheus and Grafana), each from a pinned Helm chart. Any app on the cluster gets HTTPS, DNS, monitoring and a registry by adding its own files, without changing the platform. Golden Thread needed one ingress file for a public HTTPS address | All apps share the same versions of these add-ons, so upgrading one (for example cert-manager) affects every app and has to be tested across all of them |
 | **Safe rolling updates** | A new API version only receives traffic once its readiness check passes, and the old pods stay up until then | No canary stage: a bad version that passes its health check still reaches all users |
@@ -204,18 +154,16 @@ Possible hardening: turn off shared keys on the feed storage account (`shared_ac
 | **Cluster access through Entra ID only** | Local Kubernetes accounts are disabled, so every engineer signs in with their Azure identity and permissions | Needs Azure access set up for each engineer |
 | **Every change through a pull request** | Main is what gets built and deployed, so it's protected: nothing merges without passing the quality gate and the image scan. Main is always releasable, and every change has a record of its checks | Slower for small changes like docs, and each PR costs a few pence in AI calls. As a solo project there's no second reviewer; in a team I'd also require an approval |
 | **Scan on every PR, publish only from main** | Vulnerabilities block the merge, and only reviewed code becomes an image | The base image is patched at build time, so builds can differ slightly day to day. Distroless would reduce this but doesn't ship Python 3.12 |
-| **Weekly CronJobs** | Keeps it simple and rebuilds the graph regularly | Since annual reports come once a year, in production I'd trigger it on new filings instead, the way the hourly alerts job already watches for 8-Ks |
-| **Feed written only from main** | Only reviewed code can change what other sites read. The upload identity trusts only the main branch, and readers need no key | Anyone can read it, which is fine for public filings. Readers need their own cache |
+| **Weekly CronJobs** | Keeps it simple and rebuilds the graph regularly | Since 10-Ks are annual, in production I'd trigger it on new filings instead, the way the alerts job already watches for 8-Ks |
 | **Neo4j private, API with fixed queries** | Users only reach the graph through fixed, parameterised queries, never the database itself | The free Neo4j edition has no read-only users, so the protection is in the API |
 
 ### Application
 
 | Choice | Why | Trade-off |
 |---|---|---|
-| **Answer key checked by a person** | The AI can't reliably grade itself. I labelled the filings by hand, before looking at the AI's output, so its answers couldn't influence them | 5 filings give a rough score, not a guarantee. In production this needs domain experts and two labellers per filing |
-| **Publish only above 90% precision** | Below that, many of the AI's answers are wrong, so the site would show the answer key instead | If that happens, the graph only covers the 5 answer-key filings until the AI improves |
-| **The graph is rebuildable** | Neo4j's contents come from files in Git, so the refill Job recreates the graph and the 8-K events after every deploy, with no AI calls | The Web investigator links and the news summaries aren't in Git. The alerts job writes the summaries again (about 25 AI calls), and the Web links need a manual replay |
-| **News summaries tied to a sentence** | The AI summarises each 8-K and names the sentence it used. The summary is only shown if that sentence is in the filing or its press-release exhibits. Results are saved, so no filing is paid for twice | This proves the sentence exists, not that the summary describes it fairly |
+| **Golden dataset labelled by hand** | The AI can't reliably grade itself, so the answer key comes from a person. I labelled 5 filings before seeing the AI's output, so its answers couldn't influence mine | 5 filings give a rough score, not a guarantee. In production this needs domain experts and two labellers per filing |
+| **The graph is rebuildable** | Neo4j's contents come from files in Git, so the refill Job recreates the graph after every deploy, with no AI calls | The Web investigator links aren't in Git, so they need a manual replay |
+| **Alerts without AI** | Events come straight from the SEC and affected companies from the verified graph, so alerts add no new accuracy risk | Limited to companies with SEC filings |
 | **Shared name rules** | Scoring and the graph use the same rules to match company names, so "TSMC" and "Taiwan Semiconductor" are one company in both | The alias list is maintained by hand |
 | **Every relationship must quote its source** | A quote that isn't in the filing is rejected, so nothing reaches the graph without evidence | Catches invented relationships, not wrong ones with a real quote. That's what the golden dataset is for |
 
@@ -223,7 +171,7 @@ Possible hardening: turn off shared keys on the feed storage account (`shared_ac
 
 All Azure resources are defined in Terraform in [infra/](infra/), as a few plain files rather than modules, since each is only built once:
 
-- **Azure OpenAI** account and a `gpt-4.1-mini` deployment, pinned to version `2025-04-14` with auto-upgrade off, so the model only changes through a reviewed PR ([main.tf](infra/main.tf))
+- **Azure OpenAI** account and a `gpt-4.1-mini` deployment, pinned to version `2025-04-14` with auto-upgrade off, so the model only changes through a reviewed PR
 - **GitHub login** identity with OIDC, limited to this repo's main branch and pull requests, with access to the AI account and the container registry ([github.tf](infra/github.tf))
 - **Pipeline** identity for the CronJobs on AKS, with access to the AI account only ([pipeline.tf](infra/pipeline.tf))
 - **Feed** storage account, with public read and its own upload identity, trusted only from main ([feed.tf](infra/feed.tf))
@@ -233,8 +181,7 @@ All Azure resources are defined in Terraform in [infra/](infra/), as a few plain
 
 - Filings only name major customers and suppliers, and some hide them as "Customer A"
 - Customers are disclosed more reliably than suppliers
-- 5 answer-key filings give a rough score, not a guarantee
-- Only companies that file with the SEC are covered
+- 5 golden filings give a rough score, not a guarantee
 - The platform runs on a single node, so a node failure takes the site offline until AKS replaces it
 
 ## Run it locally
@@ -245,32 +192,34 @@ Prerequisites: Docker, an Azure login with access to the AI account (`az login`)
 docker run -d --name neo4j -p 127.0.0.1:7474:7474 -p 127.0.0.1:7687:7687 -e NEO4J_AUTH=neo4j/$NEO4J_PASSWORD neo4j:5.26
 pip install -r requirements.txt
 python app/extract.py && python app/verify.py && python app/score.py
-python app/load.py && python app/alerts.py
+python app/load.py
 uvicorn api:app --app-dir app
 ```
 
-Then open http://localhost:8000. `SUBJECT` defaults to `semis`.
+Then open http://localhost:8000.
 
 ## Bringing the platform back up
 
 Bring up the platform: [trackance-aks](https://github.com/sss-3333/trackance-aks) → Actions → **Terraform Apply**
 
-1. Point the identities at the new cluster:
+1. Point the identities at the new cluster. The script writes the new OIDC issuer to `infra/terraform.tfvars` and applies only the federated credentials:
 ```bash
 az aks get-credentials -g rg-trackance-aks -n aks-trackance-aks --overwrite-existing
 ./infra/sync-issuer.sh
 ```
 
-2. Argo CD deploys everything else. Neo4j and the API read their secrets from Key Vault, and the refill Job fills the graph and the events. To check:
+2. Argo CD deploys everything else. Neo4j and the API read their secrets from Key Vault, and the refill Job fills the graph and the events. Wait for it:
 ```bash
 kubectl -n golden-thread wait --for=condition=complete job/refill --timeout=15m
 ```
+
+3. Commit the new issuer in `infra/terraform.tfvars` through a pull request, so the repo matches what's applied.
 
 The site is then live at https://golden-thread.labs.trackance.co.uk.
 
 The secrets only need setting once, since Key Vault outlives the cluster: `./infra/seed-secrets.sh` copies them from the cluster's `neo4j-auth` and `sec` secrets.
 
-### 3. Restore the Web investigator links (Parallel's Web API)
+### 4. Restore the Web investigator links (Parallel's Web API)
 
 The [Web investigator](#additional-service-web-investigator) links live in Neo4j on AKS, so they're lost when the platform is destroyed. This replays the saved research in `data/semis/agent/` and re-checks every quote with Parallel's Extract API, without new web searches.
 
@@ -322,7 +271,3 @@ An agent that extends the graph beyond SEC filings, by researching companies acr
 - [x] Platform on AKS with GitOps
 - [x] Live alerts
 - [x] Additional: Web Investigator with Parallel
-- [x] News summaries checked against the filing
-- [x] Gate on the median of 3 runs, publishing only above 90% precision
-- [x] Public JSON feed
-- [x] Automated rebuild: Key Vault secrets and graph refill
