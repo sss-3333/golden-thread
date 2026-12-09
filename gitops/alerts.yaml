@@ -21,8 +21,6 @@ spec:
               imagePullPolicy: Always
               command: ["sh", "-c", "SUBJECT=semis python app/alerts.py"]
               env:
-                - name: SUMMARISE
-                  value: "1"
                 - name: NEO4J_URI
                   value: bolt://neo4j:7687
                 - name: NEO4J_USER
