@@ -12,7 +12,7 @@ from verify import normalise
 HEADERS = {"User-Agent": os.environ["SEC_USER_AGENT"]}
 SUBJECT = os.environ.get("SUBJECT", "semis")
 COMPANIES = json.loads(Path(f"data/{SUBJECT}/companies.json").read_text())
-# Summaries call Azure OpenAI, so they are opt-in: the hourly CronJob has no Azure identity.
+# Summaries call Azure OpenAI, so they are opt-in: the hourly CronJob has an Azure identity but leaves them off for semis.
 SUMMARISE = os.environ.get("SUMMARISE") == "1"
 TYPES = ["results", "production update", "agreement", "acquisition or sale", "other"]
 # A filing with no more text than its cover page has nothing to summarise.
