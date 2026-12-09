@@ -3,60 +3,110 @@
     "company": "Qualcomm",
     "counterparty": "Apple",
     "relationship": "customer",
-    "quote": "In fiscal 2026, revenues from Apple and Samsung each comprised 10% or more of our consolidated revenues."
+    "quote": "In fiscal 2026, revenues from Apple and Samsung each comprised 10% or more of our consolidated revenues.",
+    "produced_by": "extractor",
+    "identity": "local",
+    "commit": "87a4125",
+    "prompt_hash": "c29450ce5e39",
+    "model": "gpt-4.1-mini-2025-04-14"
   },
   {
     "company": "Qualcomm",
     "counterparty": "Samsung",
     "relationship": "customer",
-    "quote": "In fiscal 2026, revenues from Apple and Samsung each comprised 10% or more of our consolidated revenues."
+    "quote": "In fiscal 2026, revenues from Apple and Samsung each comprised 10% or more of our consolidated revenues.",
+    "produced_by": "extractor",
+    "identity": "local",
+    "commit": "87a4125",
+    "prompt_hash": "c29450ce5e39",
+    "model": "gpt-4.1-mini-2025-04-14"
   },
   {
     "company": "Qualcomm",
     "counterparty": "Taiwan Semiconductor Manufacturing Company",
     "relationship": "supplier",
-    "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries."
+    "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries.",
+    "produced_by": "extractor",
+    "identity": "local",
+    "commit": "87a4125",
+    "prompt_hash": "c29450ce5e39",
+    "model": "gpt-4.1-mini-2025-04-14"
   },
   {
     "company": "Qualcomm",
     "counterparty": "Samsung Electronics",
     "relationship": "supplier",
-    "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries."
+    "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries.",
+    "produced_by": "extractor",
+    "identity": "local",
+    "commit": "87a4125",
+    "prompt_hash": "c29450ce5e39",
+    "model": "gpt-4.1-mini-2025-04-14"
   },
   {
     "company": "Qualcomm",
     "counterparty": "GlobalFoundries",
     "relationship": "supplier",
-    "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries."
+    "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries.",
+    "produced_by": "extractor",
+    "identity": "local",
+    "commit": "87a4125",
+    "prompt_hash": "c29450ce5e39",
+    "model": "gpt-4.1-mini-2025-04-14"
   },
   {
     "company": "Qualcomm",
     "counterparty": "Micron Technology",
     "relationship": "supplier",
-    "quote": "We primarily purchase memory components for certain of our products (including automotive) from Micron Technology and Samsung Electronics."
+    "quote": "We primarily purchase memory components for certain of our products (including automotive) from Micron Technology and Samsung Electronics.",
+    "produced_by": "extractor",
+    "identity": "local",
+    "commit": "87a4125",
+    "prompt_hash": "c29450ce5e39",
+    "model": "gpt-4.1-mini-2025-04-14"
   },
   {
     "company": "Qualcomm",
     "counterparty": "Amkor Technology",
     "relationship": "supplier",
-    "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC."
+    "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+    "produced_by": "extractor",
+    "identity": "local",
+    "commit": "87a4125",
+    "prompt_hash": "c29450ce5e39",
+    "model": "gpt-4.1-mini-2025-04-14"
   },
   {
     "company": "Qualcomm",
     "counterparty": "Advanced Semiconductor Engineering",
     "relationship": "supplier",
-    "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC."
+    "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+    "produced_by": "extractor",
+    "identity": "local",
+    "commit": "87a4125",
+    "prompt_hash": "c29450ce5e39",
+    "model": "gpt-4.1-mini-2025-04-14"
   },
   {
     "company": "Qualcomm",
     "counterparty": "Siliconware Precision Industries",
     "relationship": "supplier",
-    "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC."
+    "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+    "produced_by": "extractor",
+    "identity": "local",
+    "commit": "87a4125",
+    "prompt_hash": "c29450ce5e39",
+    "model": "gpt-4.1-mini-2025-04-14"
   },
   {
     "company": "Qualcomm",
     "counterparty": "STATS ChipPAC",
     "relationship": "supplier",
-    "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC."
+    "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+    "produced_by": "extractor",
+    "identity": "local",
+    "commit": "87a4125",
+    "prompt_hash": "c29450ce5e39",
+    "model": "gpt-4.1-mini-2025-04-14"
   }
 ]

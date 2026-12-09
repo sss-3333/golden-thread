@@ -3,42 +3,77 @@
     "company": "NVIDIA",
     "counterparty": "Taiwan Semiconductor Manufacturing Company",
     "relationship": "supplier",
-    "quote": "We utilize foundries, such as Taiwan Semiconductor Manufacturing Company Limited, or TSMC, and Samsung Electronics Co., Ltd., or Samsung, to produce our semiconductor wafers."
+    "quote": "We utilize foundries, such as Taiwan Semiconductor Manufacturing Company Limited, or TSMC, and Samsung Electronics Co., Ltd., or Samsung, to produce our semiconductor wafers.",
+    "produced_by": "extractor",
+    "identity": "local",
+    "commit": "87a4125",
+    "prompt_hash": "c29450ce5e39",
+    "model": "gpt-4.1-mini-2025-04-14"
   },
   {
     "company": "NVIDIA",
     "counterparty": "Samsung",
     "relationship": "supplier",
-    "quote": "We utilize foundries, such as Taiwan Semiconductor Manufacturing Company Limited, or TSMC, and Samsung Electronics Co., Ltd., or Samsung, to produce our semiconductor wafers."
+    "quote": "We utilize foundries, such as Taiwan Semiconductor Manufacturing Company Limited, or TSMC, and Samsung Electronics Co., Ltd., or Samsung, to produce our semiconductor wafers.",
+    "produced_by": "extractor",
+    "identity": "local",
+    "commit": "87a4125",
+    "prompt_hash": "c29450ce5e39",
+    "model": "gpt-4.1-mini-2025-04-14"
   },
   {
     "company": "NVIDIA",
     "counterparty": "SK Hynix",
     "relationship": "supplier",
-    "quote": "We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung."
+    "quote": "We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung.",
+    "produced_by": "extractor",
+    "identity": "local",
+    "commit": "87a4125",
+    "prompt_hash": "c29450ce5e39",
+    "model": "gpt-4.1-mini-2025-04-14"
   },
   {
     "company": "NVIDIA",
     "counterparty": "Micron Technology",
     "relationship": "supplier",
-    "quote": "We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung."
+    "quote": "We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung.",
+    "produced_by": "extractor",
+    "identity": "local",
+    "commit": "87a4125",
+    "prompt_hash": "c29450ce5e39",
+    "model": "gpt-4.1-mini-2025-04-14"
   },
   {
     "company": "NVIDIA",
     "counterparty": "Hon Hai Precision Industry",
     "relationship": "supplier",
-    "quote": "We engage with independent subcontractors and contract manufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet to perform assembly, testing and packaging of our final products."
+    "quote": "We engage with independent subcontractors and contract manufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet to perform assembly, testing and packaging of our final products.",
+    "produced_by": "extractor",
+    "identity": "local",
+    "commit": "87a4125",
+    "prompt_hash": "c29450ce5e39",
+    "model": "gpt-4.1-mini-2025-04-14"
   },
   {
     "company": "NVIDIA",
     "counterparty": "Wistron",
     "relationship": "supplier",
-    "quote": "We engage with independent subcontractors and contract manufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet to perform assembly, testing and packaging of our final products."
+    "quote": "We engage with independent subcontractors and contract manufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet to perform assembly, testing and packaging of our final products.",
+    "produced_by": "extractor",
+    "identity": "local",
+    "commit": "87a4125",
+    "prompt_hash": "c29450ce5e39",
+    "model": "gpt-4.1-mini-2025-04-14"
   },
   {
     "company": "NVIDIA",
     "counterparty": "Fabrinet",
     "relationship": "supplier",
-    "quote": "We engage with independent subcontractors and contract manufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet to perform assembly, testing and packaging of our final products."
+    "quote": "We engage with independent subcontractors and contract manufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet to perform assembly, testing and packaging of our final products.",
+    "produced_by": "extractor",
+    "identity": "local",
+    "commit": "87a4125",
+    "prompt_hash": "c29450ce5e39",
+    "model": "gpt-4.1-mini-2025-04-14"
   }
 ]
