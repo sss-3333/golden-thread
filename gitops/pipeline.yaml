@@ -36,6 +36,11 @@ spec:
                     secretKeyRef:
                       name: neo4j-auth
                       key: NEO4J_PASSWORD
+                - name: SEC_USER_AGENT
+                  valueFrom:
+                    secretKeyRef:
+                      name: sec
+                      key: SEC_USER_AGENT
                 - name: RUN_IDENTITY
                   value: id-golden-thread-pipeline
                 - name: RUN_IDENTITY
