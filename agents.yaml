@@ -1,0 +1,35 @@
+# What each agent is allowed to use. CI fails if Kubernetes or Terraform gives an agent more than this.
+# hosts are declared but not enforced yet: the cluster has no network policy engine.
+agents:
+  extractor:
+    workload: CronJob/pipeline
+    service_account: pipeline
+    secrets: [neo4j-auth, sec]
+    hosts: [www.sec.gov, goldenthread-ai-reader.openai.azure.com, neo4j]
+  alerts:
+    workload: CronJob/alerts
+    service_account: pipeline
+    secrets: [neo4j-auth, sec]
+    hosts: [data.sec.gov, www.sec.gov, neo4j]
+  refill:
+    workload: Job/refill
+    service_account: default
+    secrets: [neo4j-auth, sec]
+    hosts: [data.sec.gov, www.sec.gov, neo4j]
+  api:
+    workload: Deployment/api
+    service_account: default
+    secrets: [neo4j-auth]
+    hosts: [neo4j]
+  neo4j:
+    workload: StatefulSet/neo4j
+    service_account: app
+    secrets: [neo4j-auth]
+    hosts: [kv-golden-thread.vault.azure.net]
+
+# Azure identities (as named in infra/*.tf) and the only roles each may hold.
+identities:
+  pipeline: [Cognitive Services OpenAI User]
+  github: [Cognitive Services OpenAI User, AcrPush]
+  feed: [Storage Blob Data Contributor]
+  secrets: [Key Vault Secrets User]

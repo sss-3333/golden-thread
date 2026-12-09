@@ -35,6 +35,8 @@ spec:
                     secretKeyRef:
                       name: sec
                       key: SEC_USER_AGENT
+                - name: RUN_IDENTITY
+                  value: id-golden-thread-pipeline
               resources:
                 requests:
                   cpu: 50m
