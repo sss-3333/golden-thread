@@ -117,15 +117,25 @@ The site lives at [golden-thread.labs.trackance.co.uk](https://golden-thread.lab
 
 ![Certificate](results/cert.png)
 
-## Bringing it live
+## Agents: who did what, and what they're allowed to use
 
-To keep costs down, I destroy the platform between sessions. Bringing it back is the platform's [Terraform Apply](https://github.com/sss-3333/trackance-aks/actions), Terraform recreates the infrastructure, and Argo CD restores the applications from Git.
+The gate checks whether the AI's answers are true. It doesn't say who produced them, or what the programs that run on their own are allowed to touch. After a talk on securing autonomous agents, I added two things.
 
-Golden Thread then mostly brings itself back:
-- the secrets come from [Key Vault](infra/keyvault.tf) through the CSI driver
-- a [refill Job](gitops/refill.yaml) fills the graph and the events after each Argo CD sync, with no AI calls
+**Every record says who made it.** Each relationship and event carries a stamp from [provenance.py](app/provenance.py), and the graph and the feed both keep it:
 
-What's still manual: pointing the identities at the new cluster, whose OIDC issuer changes on every rebuild. [infra/sync-issuer.sh](infra/sync-issuer.sh) does it, and the new issuer is then committed. The steps are [below](#bringing-the-platform-back-up).
+- `produced_by`: the extractor, the Web investigator or the alerts job
+- `identity`: what it ran as, for example `id-golden-thread-pipeline` on AKS, or `local` from my laptop
+- `model`: the exact model version Azure reports, which shows if the model behind my deployment ever changes
+- `prompt_hash`: a fingerprint of the prompt file
+- `commit`: the code it ran from
+
+![A relationship stamped with the agent, identity, commit, prompt and model that made it](results/agent-stamp.png)
+
+**Each agent declares what it may use.** [agents.yaml](agents.yaml) lists every workload with the service account it runs as, the secrets it may read and the hosts it should reach. It also lists each Azure identity with the only roles it may hold. [check_agents.py](app/check_agents.py) runs on every pull request and fails if Kubernetes or Terraform gives an agent more than that. Here it passes, then fails after I gave the GitHub identity an Owner role:
+
+![The check passing, then failing on an Owner role](results/agent-check-fail.png)
+
+Writing the manifest also found a real gap: the weekly pipeline needed the SEC user agent to look up filing forms, and didn't have it.
 
 ## Cost
 
@@ -271,3 +281,10 @@ An agent that extends the graph beyond SEC filings, by researching companies acr
 - [x] Platform on AKS with GitOps
 - [x] Live alerts
 - [x] Additional: Web Investigator with Parallel
+- [x] Public JSON feed, written only from main
+- [x] Automated rebuild: secrets from Key Vault, graph refilled by a Job
+- [x] Agent identity on every record
+- [x] Agent permission manifests checked in CI
+- [ ] Network enforcement of agent hosts
+- [ ] Agent actions sent to a SIEM (Elastic Security), with alerts
+- [ ] Web investigator on a short-lived credential instead of a raw API key
