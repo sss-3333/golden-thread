@@ -12,7 +12,7 @@ PER_HOP = 10                # max companies researched per hop, to cap cost
 CACHE = Path(f"data/{SUBJECT}/agent")  # saved research, one file per company
 CACHE.mkdir(parents=True, exist_ok=True)
 
-CHAIN = {"semis": "semiconductor", "metals": "precious metals"}[SUBJECT]
+CHAIN = {"semis": "semiconductor"}[SUBJECT]
 TASK = ("Find the named suppliers and customers of {} in the " + CHAIN + " supply chain. "
         "Only include direct supply of products, components, materials or manufacturing services.")
 

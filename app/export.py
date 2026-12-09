@@ -3,9 +3,9 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from load import metals_mentioned, source_folder
+from load import source_folder
 
-SUBJECTS = ("semis", "metals")
+SUBJECTS = ("semis",)
 OUT = Path("out/feed/v1")
 
 
@@ -19,11 +19,8 @@ def relationships(subject):
         for r in json.loads(path.read_text()):
             # Arrows follow the goods: supplier to buyer, as in the graph.
             supplier, buyer = (r["counterparty"], r["company"]) if r["relationship"] == "supplier" else (r["company"], r["counterparty"])
-            row = {"from": supplier, "to": buyer, "reported_by": r["company"], "quote": r["quote"],
-                   "link": link, "form": forms[path.stem], "evidence": evidence}
-            if subject == "metals":
-                row["metals"] = r.get("metals") or metals_mentioned(r["quote"])
-            rows.append(row)
+            rows.append({"from": supplier, "to": buyer, "reported_by": r["company"], "quote": r["quote"],
+                         "link": link, "form": forms[path.stem], "evidence": evidence})
     return rows
 
 

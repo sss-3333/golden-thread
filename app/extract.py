@@ -17,17 +17,6 @@ FOCUS = {
         r"|(largest|significant|major|key) customers?|customers include|suppliers include",
         re.I,
     ),
-    "metals": re.compile(
-        r"accounted for|% of (our )?(net |total )?(revenue|sales)|sole source|single source"
-        r"|%[^.;]{0,60}\bof (the Company[’']s |our |its )?(net |total )?(revenues?|sales)"
-        r"|off-?take|refiner|refinery|smelter(?!s? returns?)|toll (treat|process|refin)|\bstream(s|ing)? (agreement|interest|arrangement|partner)"
-        r"|entered into (a|an|the)\b[^.;]{0,40}?\bPMPA\b|under (the|this|that|its|each)\b[^.;]{0,60}?\bPMPA\b"
-        r"|(?-i:[A-Z][\w’'-]*)[”\"]? PMPA\b|precious metals? purchase agreements?"
-        r"|refined by|refining agreements?"
-        r"|concentrates? (is |are |was |were )?sold|sold (its |our )?(gold|silver|doré|dore|concentrate|metal)s? to"
-        r"|(largest|significant|major|key) customers?|customers include|suppliers include|contract min",
-        re.I,
-    ),
 }[SUBJECT]
 
 

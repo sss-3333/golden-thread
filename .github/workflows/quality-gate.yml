@@ -56,7 +56,7 @@ jobs:
         shell: bash
         run: |
           runs=$(python -c 'import json; print(json.load(open("app/config.json"))["gate_runs"])')
-          for subject in semis metals; do
+          for subject in semis; do
             mkdir -p "data/$subject/runs"
             for run in $(seq 1 "$runs"); do
               echo "== $subject, run $run"

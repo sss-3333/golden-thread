@@ -1,5 +1,5 @@
 # Fills the graph after each Argo CD sync, so a fresh cluster needs no manual step.
-# Loads both subjects' relationships and their events (summaries from data/{subject}/events.json): no model calls.
+# Loads the semis relationships and their events (summaries from data/semis/events.json, if any): no model calls.
 apiVersion: batch/v1
 kind: Job
 metadata:
@@ -16,7 +16,7 @@ spec:
         - name: refill
           image: trackanceaksacr.azurecr.io/golden-thread:main
           imagePullPolicy: Always
-          command: ["sh", "-c", "for s in semis metals; do SUBJECT=$s python app/load.py && SUBJECT=$s python app/alerts.py || exit 1; done"]
+          command: ["sh", "-c", "SUBJECT=semis python app/load.py && SUBJECT=semis python app/alerts.py"]
           env:
             - name: NEO4J_URI
               value: bolt://neo4j:7687

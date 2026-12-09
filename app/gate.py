@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 from statistics import median
 
-SUBJECTS = ("semis", "metals")
+SUBJECTS = ("semis",)
 CONFIG = json.loads(Path("app/config.json").read_text())
 BAR, RUNS, MARGIN = CONFIG["publish_precision"], CONFIG["gate_runs"], CONFIG["gate_margin"]
 
