@@ -2,6 +2,7 @@
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+from provenance import FIELDS
 
 from load import source_folder
 
@@ -20,7 +21,8 @@ def relationships(subject):
             # Arrows follow the goods: supplier to buyer, as in the graph.
             supplier, buyer = (r["counterparty"], r["company"]) if r["relationship"] == "supplier" else (r["company"], r["counterparty"])
             rows.append({"from": supplier, "to": buyer, "reported_by": r["company"], "quote": r["quote"],
-                         "link": link, "form": forms[path.stem], "evidence": evidence})
+                        "link": link, "form": forms[path.stem], "evidence": evidence,
+                        **{k: r[k] for k in FIELDS if k in r}})
     return rows
 
 

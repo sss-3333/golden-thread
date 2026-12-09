@@ -36,9 +36,14 @@ spec:
                     secretKeyRef:
                       name: neo4j-auth
                       key: NEO4J_PASSWORD
+                - name: RUN_IDENTITY
+                  value: id-golden-thread-pipeline
+                - name: RUN_IDENTITY
+                  value: none (default service account)
               resources:
                 requests:
                   cpu: 100m
                   memory: 256Mi
                 limits:
                   memory: 512Mi
+                

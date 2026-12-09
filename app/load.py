@@ -4,6 +4,7 @@ import re
 import sys
 from functools import cache
 from pathlib import Path
+from provenance import FIELDS
 
 import requests
 
@@ -15,7 +16,9 @@ QUERY = """
 MERGE (s:Company {id: $supplier_id}) ON CREATE SET s.name = $supplier
 MERGE (b:Company {id: $buyer_id}) ON CREATE SET b.name = $buyer
 MERGE (s)-[r:SUPPLIES {subject: $subject, reported_by: $reported_by}]->(b)
-SET r.quote = $quote, r.source = $source, r.form = $form
+SET r.quote = $quote, r.source = $source, r.form = $form,
+    r.produced_by = $produced_by, r.identity = $identity, r.model = $model, 
+r.prompt_hash = $prompt_hash, r.commit = $commit
 REMOVE r.found_by
 """
 # A filing always wins: when the Web investigator also found this link, the filing's quote and "Filing" label are kept.
@@ -79,7 +82,8 @@ if __name__ == "__main__":
                     supplier=supplier, supplier_id=company_id(supplier),
                     buyer=buyer, buyer_id=company_id(buyer),
                     quote=r["quote"], source=source, reported_by=r["company"],
-                    subject=SUBJECT, form=form(source),
+                    subject=SUBJECT, form=form(source), 
+                    **{k: r.get(k) for k in FIELDS},
                 )
                 count += 1
     driver.close()

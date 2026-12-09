@@ -3,6 +3,7 @@ import re
 import sys
 import os
 from pathlib import Path
+from provenance import stamp
 
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 from openai import AzureOpenAI
@@ -49,8 +50,10 @@ def extract(cik, company):
         raise RuntimeError(f"{company}: reply was cut off at max_tokens, so the extraction is incomplete")
     reply = response.choices[0].message.content.strip().removeprefix("```json").removesuffix("```")
     relationships = json.loads(reply)
+    who = stamp("extractor", prompt_file=f"app/prompts/{SUBJECT}.txt", model=response.model)
     for r in relationships:
         r["company"] = company
+        r.update(who)
     return relationships
 
 
