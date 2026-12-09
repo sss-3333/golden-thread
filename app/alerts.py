@@ -15,7 +15,7 @@ COMPANIES = json.loads(Path(f"data/{SUBJECT}/companies.json").read_text())
 # Summaries call Azure OpenAI, so they are opt-in: the hourly CronJob has no Azure identity.
 SUMMARISE = os.environ.get("SUMMARISE") == "1"
 TYPES = ["results", "production update", "agreement", "acquisition or sale", "other"]
-# A filing with no more text than its cover page (e.g. a 6-K filed as scanned images) has nothing to summarise.
+# A filing with no more text than its cover page has nothing to summarise.
 MIN_TEXT = 2000
 # Summaries are kept in the repo, so a rebuilt graph never pays for them again.
 EVENTS = Path(f"data/{SUBJECT}/events.json")
@@ -40,7 +40,7 @@ Text:
 
 
 def filing_documents(url):
-    # The substance of an 8-K or 6-K is usually in its exhibit 99.1/99.2 press release, not the cover document.
+    # The substance of an 8-K is usually in its exhibit 99.1/99.2 press release, not the cover document.
     documents = {}
     for doc in [url, *exhibits(url)]:
         soup = BeautifulSoup(requests.get(doc, headers=HEADERS).text, "html.parser")
@@ -89,7 +89,7 @@ def recent_8ks(cik):
     url = f"https://data.sec.gov/submissions/CIK{int(cik):010d}.json"
     recent = requests.get(url, headers=HEADERS).json()["filings"]["recent"]
     for i, form in enumerate(recent["form"]):
-        if form in ("8-K", "6-K"):  # 6-K: current reports from foreign filers
+        if form == "8-K":
             accession = recent["accessionNumber"][i].replace("-", "")
             yield {
                 "date": recent["filingDate"][i],

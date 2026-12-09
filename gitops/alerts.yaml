@@ -19,7 +19,7 @@ spec:
             - name: alerts
               image: trackanceaksacr.azurecr.io/golden-thread:main
               imagePullPolicy: Always
-              command: ["sh", "-c", "SUBJECT=semis python app/alerts.py && SUBJECT=metals python app/alerts.py"]
+              command: ["sh", "-c", "SUBJECT=semis python app/alerts.py"]
               env:
                 - name: SUMMARISE
                   value: "1"

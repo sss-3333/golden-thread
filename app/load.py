@@ -15,22 +15,12 @@ QUERY = """
 MERGE (s:Company {id: $supplier_id}) ON CREATE SET s.name = $supplier
 MERGE (b:Company {id: $buyer_id}) ON CREATE SET b.name = $buyer
 MERGE (s)-[r:SUPPLIES {subject: $subject, reported_by: $reported_by}]->(b)
-SET r.quote = $quote, r.source = $source, r.form = $form,
-    r.metals_mentioned = $metals_mentioned
+SET r.quote = $quote, r.source = $source, r.form = $form
 REMOVE r.found_by
 """
 # A filing always wins: when the Web investigator also found this link, the filing's quote and "Filing" label are kept.
 # Relationships loaded before subjects existed are semis; label them so the subject-aware MERGE doesn't duplicate them.
 BACKFILL = "MATCH ()-[r:SUPPLIES]->() WHERE r.subject IS NULL SET r.subject = 'semis'"
-METALS = re.compile(r"\b(gold|silver|platinum|palladium|rhodium|pgms?|cobalt|copper|zinc|nickel|dor[ée])\b", re.I)
-ALIASES = {"pgm": ["platinum", "palladium"], "pgms": ["platinum", "palladium"], "doré": ["gold"], "dore": ["gold"]}
-
-
-def metals_mentioned(quote):
-    found = set()
-    for m in METALS.findall(quote):
-        found.update(ALIASES.get(m.lower(), [m.lower()]))
-    return sorted(found)
 
 
 @cache
@@ -90,8 +80,6 @@ if __name__ == "__main__":
                     buyer=buyer, buyer_id=company_id(buyer),
                     quote=r["quote"], source=source, reported_by=r["company"],
                     subject=SUBJECT, form=form(source),
-                    # An answer-key row may carry a "metals" list taken from elsewhere in the filing; otherwise use the quote.
-                    metals_mentioned=(r.get("metals") or metals_mentioned(r["quote"])) if SUBJECT == "metals" else None,
                 )
                 count += 1
     driver.close()
